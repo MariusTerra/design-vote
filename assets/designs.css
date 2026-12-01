@@ -1175,3 +1175,73 @@
 [data-design="pro"] .bg-light .calc-out,[data-design="pro"] .bg-light .calc-out p{color:#fff}
 [data-design="pro"] .bg-light .calc-out .calc-note{color:#A1A1A6}
 [data-design="pro"] .bg-light .badge{color:#000}
+
+/* =====================================================================
+   Round 4 (2026-12-01): only looks built on something UNDET alone has stay in the vote.
+   Renders (Clipping Box, Night Scan), the client deck (Presentation), the CAD interface (Model Space),
+   real field photos (Field, reworked below), a real point cloud (Scan, new below).
+   The other looks keep their rules above and open by a direct link only.
+   ===================================================================== */
+
+/* ---------- 4. FIELD, reworked. Real field photos of our own work, toned blue, behind every page head and band ---------- */
+[data-design="flow"] .hero,[data-design="flow"] .post-head{background:#071726}
+[data-design="flow"] header.us.uc-bg{background:#071726!important}
+[data-design="flow"] .hero::before,[data-design="flow"] .post-head::before,[data-design="flow"] header.us.uc-bg::before{display:block;background:linear-gradient(90deg,rgba(7,23,38,.95) 0,rgba(7,23,38,.84) 40%,rgba(7,23,38,.28) 72%,rgba(7,23,38,.1) 100%),url(img/fld_head.jpg) right center/cover no-repeat;-webkit-mask-image:none;mask-image:none}
+[data-design="flow"] .bg-ink,[data-design="flow"] .cta{background:#071726}
+[data-design="flow"] .bg-ink::before,[data-design="flow"] .cta::before{display:block;background:linear-gradient(rgba(7,23,38,.88),rgba(7,23,38,.92)),url(img/fld_band.jpg) center 30%/cover no-repeat;-webkit-mask-image:none;mask-image:none}
+[data-design="flow"] .cta{overflow:hidden}
+[data-design="flow"] .ticker{background:#0A2238}
+[data-design="flow"] .hero .vp{background:#071726}
+[data-design="flow"] .hero::after,[data-design="flow"] .post-head::after,[data-design="flow"] header.us.uc-bg::after{display:block;height:4px;background:var(--cyan)}
+[data-design="flow"] .card img.shot,[data-design="flow"] .hero-img,[data-design="flow"] .step-frame{box-shadow:0 0 0 1px var(--line)}
+
+/* =====================================================================
+   5. SCAN. The page is made of the scan itself: a real grey point cloud, seen from above, lies behind every page head,
+   a measuring scale runs under it, and pictures stay grey like an intensity view until the pointer shows their colours.
+   White, black and one cyan. Hanken Grotesk.
+   ===================================================================== */
+[data-design="scan"]{
+  --ink:#111417; --ink2:#1D2227; --model:#0B0D0F; --model-2:#15191D; --model-line:#2E353C; --model-text:#B5BDC5;
+  --cyan:#00B1DE; --cyan-d:#006F92; --grey:#434A51; --grey2:#5D656D; --line:#D3D8DD; --light:#F1F2F3;
+  --radius:2px; --shadow:0 22px 50px -30px rgba(17,20,23,.5);
+  --font:"Hanken Grotesk",Arial,Helvetica,sans-serif; --display:"Hanken Grotesk",Arial,Helvetica,sans-serif;
+  --h-bg:#F6F7F7; --h-fg:#111417; --h-sub:#434A51; --h-note:#5D656D; --h-line:#CDD3D8; --h-link:#006F92;
+}
+[data-design="scan"] h1,[data-design="scan"] h2{font-weight:700;letter-spacing:-.035em;line-height:1.04}
+[data-design="scan"] h1{font-size:clamp(36px,4.6vw,62px)}
+[data-design="scan"] .hero-home h1{font-size:clamp(32px,3.9vw,52px)}
+[data-design="scan"] h3{font-weight:700;letter-spacing:-.015em}
+[data-design="scan"] .hero::before,[data-design="scan"] .post-head::before,[data-design="scan"] header.us.uc-bg::before{display:block;background:linear-gradient(90deg,#F6F7F7 0,#F6F7F7 36%,rgba(246,247,247,.6) 60%,rgba(246,247,247,.12) 100%),url(site/e57-sample-files-a2beaa.jpg) right center/auto 140% no-repeat;-webkit-mask-image:none;mask-image:none}
+[data-design="scan"] .hero::after,[data-design="scan"] .post-head::after,[data-design="scan"] header.us.uc-bg::after{display:block;height:10px;opacity:.6;background:repeating-linear-gradient(90deg,#111417 0,#111417 1px,transparent 1px,transparent 10px) 0 100%/100% 5px no-repeat,repeating-linear-gradient(90deg,#111417 0,#111417 1px,transparent 1px,transparent 50px) 0 100%/100% 10px no-repeat}
+[data-design="scan"] .eyebrow::before{display:block;width:12px;height:8px;background:radial-gradient(currentColor 1px,transparent 1.4px) 0 0/4px 4px}
+[data-design="scan"] .bg-light::before{display:block}
+[data-design="scan"] .btn{border-radius:2px}
+[data-design="scan"] .btn-primary{background:var(--ink);color:#fff}
+[data-design="scan"] .btn-primary:hover{background:#2A3036}
+[data-design="scan"] .btn-primary::after{border-color:var(--cyan)}
+[data-design="scan"] .bg-ink .btn-primary,[data-design="scan"] .cta .btn-primary,[data-design="scan"] .calc-out .btn-primary{background:var(--cyan);color:var(--ink)}
+[data-design="scan"] .bg-ink .btn-primary::after,[data-design="scan"] .cta .btn-primary::after,[data-design="scan"] .calc-out .btn-primary::after{border-color:currentColor}
+[data-design="scan"] .bg-ink,[data-design="scan"] .cta{background:#0B0D0F}
+[data-design="scan"] .bg-ink::before,[data-design="scan"] .cta::before{display:block;background:linear-gradient(rgba(11,13,15,.84),rgba(11,13,15,.92)),url(site/transparency-54d1aa.jpg) center/cover no-repeat;-webkit-mask-image:none;mask-image:none}
+[data-design="scan"] .cta{overflow:hidden}
+[data-design="scan"] .proof div{border-top:1px solid var(--ink);padding-top:14px}
+[data-design="scan"] .proof b{font-weight:700;letter-spacing:-.04em;font-size:clamp(34px,3.8vw,52px);color:var(--ink)}
+[data-design="scan"] .ico,[data-design="scan"] .steps .card::before,[data-design="scan"] .rv-how li::before{background:var(--ink);color:#fff;border-radius:2px}
+[data-design="scan"] .step .ico{border-radius:2px}
+[data-design="scan"] .step.is-on .ico{background:var(--cyan-d);color:#fff}
+[data-design="scan"] .bg-ink .ico,[data-design="scan"] .step-cap .ico{background:#fff;color:var(--ink)}
+[data-design="scan"] .badge{background:var(--ink);color:#fff;border-radius:2px}
+[data-design="scan"] .card:has(a):hover{border-color:var(--ink)}
+[data-design="scan"] .card.reco{border-color:var(--ink)}
+[data-design="scan"] .ticker{background:#fff;color:var(--grey2);border-bottom:1px solid var(--line)}
+[data-design="scan"] .ticker b{color:var(--ink)}
+[data-design="scan"] .ticker i{width:3px;height:3px;background:var(--ink)}
+/* pictures: grey like an intensity view, true colours under the pointer (only where there is a pointer) */
+@media (hover:hover) and (pointer:fine){
+  [data-design="scan"] .card img.shot,[data-design="scan"] .vp-stage img,[data-design="scan"] .hero-img img,[data-design="scan"] .step-pics img,[data-design="scan"] .post-card img{filter:grayscale(1) contrast(1.06);transition:filter .5s}
+  [data-design="scan"] .card:hover img.shot,[data-design="scan"] .vp:hover .vp-stage img,[data-design="scan"] .hero-img:hover img,[data-design="scan"] .step-frame:hover .step-pics img,[data-design="scan"] .post-card:hover img{filter:none}
+}
+@media (prefers-reduced-motion:reduce){[data-design="scan"] img{transition:none!important}}
+
+/* all looks: the pale country line on the reseller cards (inline colour from the page template) read at 3.1:1 */
+.ut[style*="#8A9399"]{color:#687178!important}

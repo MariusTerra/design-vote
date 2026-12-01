@@ -453,9 +453,9 @@
 
   /* the design switcher for the vote: fifteen directions and the original, over the same pages */
   function switcher() {
-    var LIST = [['box', '1', 'Clipping Box'], ['night', '2', 'Night Scan'], ['deck', '3', 'Presentation'], ['flow', '4', 'Field to CAD'], ['payback', '5', 'Payback'],
-      ['view', '6', 'Model Space'], ['today', '7', 'Undet Today+'], ['clarity', '8', 'Apple: Clarity'], ['glass', '9', 'Apple: Glass'], ['pro', '10', 'Apple: Pro Dark'],
-      ['price', '11', 'Open Price'], ['who', '12', 'Who Are You'], ['doors', '13', 'Two Doors'], ['proof', '14', 'Proof First'], ['tour', '15', 'Product Tour'], ['old', '0', 'Original']];
+    /* only the looks that stayed in the vote; the others still open by a direct link (#design-<key>) */
+    var LIST = [['box', '1', 'Clipping Box'], ['night', '2', 'Night Scan'], ['deck', '3', 'Presentation'], ['flow', '4', 'Field'], ['scan', '5', 'Scan'],
+      ['view', '6', 'Model Space'], ['today', '7', 'Undet Today+'], ['old', '0', 'Original']];
     var bar = doc.createElement('div'), cur = root.getAttribute('data-design') || 'view';
     bar.className = 'dsw';
     bar.setAttribute('role', 'group');
@@ -465,7 +465,7 @@
     bar.innerHTML = html + '<em></em>';
     doc.body.appendChild(bar);
     var em = bar.querySelector('em');
-    function label(k) { var d = LIST.filter(function (x) { return x[0] === k; })[0]; return d ? d[2] : ''; }
+    function label(k) { var d = LIST.filter(function (x) { return x[0] === k; })[0]; return d ? d[2] : (window.undetDesigns && window.undetDesigns[k] ? k : ''); }
     function apply(k) {
       var was = cur;
       if (!label(k) || k === was) return;
