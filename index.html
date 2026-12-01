@@ -1,0 +1,245 @@
+<!doctype html><html lang="lt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNDET svetainės dizaino balsavimas</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>
+/* layout: one reading column - a short intro, then plain link lists: strategy, calculators, pages, services */
+:root{--bg:#F6F8FA;--surface:#FFFFFF;--fg:#0F1B26;--muted:#56626C;--line:#D9E1E7;--accent:#0089B0;--accent-2:#C2570A;--font:"Inter",Arial,Helvetica,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1B26;--surface:#17283A;--fg:#F1F5F8;--muted:#A9B8C4;--line:#2C3F52;--accent:#4CCBEC;--accent-2:#FF9A4D;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1B26;--surface:#17283A;--fg:#F1F5F8;--muted:#A9B8C4;--line:#2C3F52;--accent:#4CCBEC;--accent-2:#FF9A4D;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.55}
+.hub{max-width:820px;margin:0 auto;padding-block:40px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hub h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.hub .intro{color:var(--muted);font-size:17px;max-width:62ch;margin:0 0 8px}
+.hub h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:36px 0 10px;font-weight:700}
+.hub h2.svc{color:var(--accent-2)}
+.hub ul{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.hub li+li{border-top:1px solid var(--line)}
+.hub li a{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:16px 18px;color:var(--fg);text-decoration:none}
+.hub li a>div{min-width:0}
+.hub li a:hover,.hub li a:focus-visible{background:color-mix(in srgb,var(--accent) 9%,var(--surface));outline:none}
+.hub li b{display:block;font-size:17px}
+.hub li span{display:block;color:var(--muted);font-size:14.5px}
+.hub li i{font-style:normal;color:var(--accent);font-weight:700;flex:none}
+.hub .note{color:var(--muted);font-size:14px;margin-top:28px;max-width:62ch}
+/* the vote: eleven cards, shared counts */
+.hub{max-width:1160px}
+.hub>ul,.hub>.intro,.hub>.note,.hub>h1{max-width:820px}
+.vstate{font-size:14.5px;color:var(--muted);margin:14px 0 0}
+.vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.vcard.is-mine{border-color:var(--fg);box-shadow:0 0 0 2px var(--fg)}
+.vpic{display:block;aspect-ratio:8/5;background:#0D1319 url(assets/img/design_all.jpg) 0 calc(var(--i)*100%/15)/100% 1600% no-repeat}
+.vrev{font-size:13.5px;color:var(--muted)}
+.vcard.is-top .vcount::after{content:" · tarp 5 pirmųjų";color:var(--accent)}
+.vsendrow{margin:10px 0 0}
+.vsend{background:var(--fg);color:var(--bg)}
+.vsend[hidden]{display:none}
+.vbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.vhead{display:flex;align-items:center;gap:10px}
+.vkey{flex:none;width:30px;height:30px;border-radius:50%;background:var(--fg);color:var(--bg);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.vcard h3{margin:0;font-size:18px;line-height:1.2}
+.vcard p{margin:0;color:var(--muted);font-size:14.5px}
+.vopen{font-weight:700;font-size:14.5px;color:var(--accent);text-decoration:none}
+.vopen:hover{text-decoration:underline}
+.vbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:auto}
+.vbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+.vrow{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.vcount{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+.vbtn{font:inherit;font-weight:700;font-size:14.5px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--fg);background:transparent;color:var(--fg);cursor:pointer}
+.vbtn[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.vbtn[disabled]{opacity:.45;cursor:default}
+.vbtn:focus-visible,.vman button:focus-visible,.vopen:focus-visible,.vpic:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vman{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px}
+.vman[hidden]{display:none}
+.vman b{min-width:20px;text-align:center;color:var(--fg);font-variant-numeric:tabular-nums}
+.vman button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:700;cursor:pointer}
+@media (max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.vgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="hub">
+<h1>UNDET svetainės dizainas: kuri išvaizda geriausia?</h1>
+<p class="intro">Čia yra 15 naujos undet.com svetainės išvaizdos variantų ir dabartinis variantas palyginimui. <b>Balsuojame už išvaizdą</b> – spalvas, šriftus, formas, paveikslus ir nuotaiką. Visi variantai rodo tą patį turinį, skiriasi tik išvaizda. Atidarykite variantą, pavartykite kelis puslapius (dizainą galima perjungti juostelėje „Design“ apačioje kairėje), tada pažymėkite iki penkių jums labiausiai patinkančių ir paspauskite „Siųsti balsus“. <b>Tai pirmas etapas:</b> penki daugiausia balsų surinkę variantai keliaus toliau.</p>
+<p class="vstate" id="vstate" role="status">Balsai kraunami…</p>
+<p class="vsendrow"><button type="button" class="vbtn vsend" id="vsend" hidden>Siųsti balsus</button></p>
+<div class="vgrid" id="vgrid">
+<article class="vcard" data-k="box"><a class="vpic" href="home.html#design-box" data-open="box" style="--i:0" aria-label="Atidaryti demo: variantas 1, Clipping Box"></a><div class="vbody"><div class="vhead"><span class="vkey">1</span><h3>Clipping Box</h3></div><p>Šviesus ir erdvus. Fone – jūsų renderiai: baltas miestas ir žydras taškų debesis. Sora šriftas, tamsūs mygtukai, užvedus kortelę ją apibrėžia „iškirpimo dėžės“ rėmelis.</p><a class="vopen" href="home.html#design-box" data-open="box">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="box" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="box" data-step="-1" aria-label="Atimti balsą variantui 1">−</button><b data-man-count>0</b><button type="button" data-man="box" data-step="1" aria-label="Pridėti balsą variantui 1">+</button></div></div></article>
+<article class="vcard" data-k="night"><a class="vpic" href="home.html#design-night" data-open="night" style="--i:1" aria-label="Atidaryti demo: variantas 2, Night Scan"></a><div class="vbody"><div class="vhead"><span class="vkey">2</span><h3>Night Scan</h3></div><p>Tamsus, technologinis. Fone – naktinė renderio versija, ryški žydra, švytinti linija po puslapių viršumi. Space Grotesk šriftas.</p><a class="vopen" href="home.html#design-night" data-open="night">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="night" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="night" data-step="-1" aria-label="Atimti balsą variantui 2">−</button><b data-man-count>0</b><button type="button" data-man="night" data-step="1" aria-label="Pridėti balsą variantui 2">+</button></div></div></article>
+<article class="vcard" data-k="deck"><a class="vpic" href="home.html#design-deck" data-open="deck" style="--i:2" aria-label="Atidaryti demo: variantas 3, Presentation"></a><div class="vbody"><div class="vhead"><span class="vkey">3</span><h3>Presentation</h3></div><p>Kaip jūsų klientų prezentacija: balta, tamsiai mėlynos plokštės dideliais kampais, žydros numeruotos antraštėlės, šviesios plytelės. Inter šriftas.</p><a class="vopen" href="home.html#design-deck" data-open="deck">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="deck" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="deck" data-step="-1" aria-label="Atimti balsą variantui 3">−</button><b data-man-count>0</b><button type="button" data-man="deck" data-step="1" aria-label="Pridėti balsą variantui 3">+</button></div></div></article>
+<article class="vcard" data-k="flow"><a class="vpic" href="home.html#design-flow" data-open="flow" style="--i:3" aria-label="Atidaryti demo: variantas 4, Field to CAD"></a><div class="vbody"><div class="vhead"><span class="vkey">4</span><h3>Field to CAD</h3></div><p>Sodri UNDET mėlyna puslapių viršuje, baltas tekstas, kortelės su mėlyna viršutine linija. Red Hat Display šriftas.</p><a class="vopen" href="home.html#design-flow" data-open="flow">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="flow" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="flow" data-step="-1" aria-label="Atimti balsą variantui 4">−</button><b data-man-count>0</b><button type="button" data-man="flow" data-step="1" aria-label="Pridėti balsą variantui 4">+</button></div></div></article>
+<article class="vcard" data-k="payback"><a class="vpic" href="home.html#design-payback" data-open="payback" style="--i:4" aria-label="Atidaryti demo: variantas 5, Payback"></a><div class="vbody"><div class="vhead"><span class="vkey">5</span><h3>Payback</h3></div><p>Šviesiai žydras viršus, dideli skaičiai, apvalūs oranžiniai mygtukai. Manrope šriftas. Draugiškas, programėlės stilius.</p><a class="vopen" href="home.html#design-payback" data-open="payback">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="payback" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="payback" data-step="-1" aria-label="Atimti balsą variantui 5">−</button><b data-man-count>0</b><button type="button" data-man="payback" data-step="1" aria-label="Pridėti balsą variantui 5">+</button></div></div></article>
+<article class="vcard" data-k="view"><a class="vpic" href="home.html#design-view" data-open="view" style="--i:5" aria-label="Atidaryti demo: variantas 6, Model Space"></a><div class="vbody"><div class="vhead"><span class="vkey">6</span><h3>Model Space</h3></div><p>Tamsi CAD darbo erdvė viršuje, šviesus lapas turiniui. Platus Archivo šriftas, iškirpimo dėžės kampai, kryželis ant paveikslų.</p><a class="vopen" href="home.html#design-view" data-open="view">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="view" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="view" data-step="-1" aria-label="Atimti balsą variantui 6">−</button><b data-man-count>0</b><button type="button" data-man="view" data-step="1" aria-label="Pridėti balsą variantui 6">+</button></div></div></article>
+<article class="vcard" data-k="today"><a class="vpic" href="home.html#design-today" data-open="today" style="--i:6" aria-label="Atidaryti demo: variantas 7, Undet Today+"></a><div class="vbody"><div class="vhead"><span class="vkey">7</span><h3>Undet Today+</h3></div><p>Arčiausiai dabartinės undet.com: Arial, pilka ir žydra, renderis fone, mėlyni ir oranžiniai mygtukai, meniu didžiosiomis raidėmis.</p><a class="vopen" href="home.html#design-today" data-open="today">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="today" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="today" data-step="-1" aria-label="Atimti balsą variantui 7">−</button><b data-man-count>0</b><button type="button" data-man="today" data-step="1" aria-label="Pridėti balsą variantui 7">+</button></div></div></article>
+<article class="vcard" data-k="clarity"><a class="vpic" href="home.html#design-clarity" data-open="clarity" style="--i:7" aria-label="Atidaryti demo: variantas 8, Apple: Clarity"></a><div class="vbody"><div class="vhead"><span class="vkey">8</span><h3>Apple: Clarity</h3></div><p>Pagal Apple gaires: šviesu, viskas centre, labai didelė antraštė, kapsulės formos mygtukai, dideli užapvalinti kampai.</p><a class="vopen" href="home.html#design-clarity" data-open="clarity">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="clarity" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="clarity" data-step="-1" aria-label="Atimti balsą variantui 8">−</button><b data-man-count>0</b><button type="button" data-man="clarity" data-step="1" aria-label="Pridėti balsą variantui 8">+</button></div></div></article>
+<article class="vcard" data-k="glass"><a class="vpic" href="home.html#design-glass" data-open="glass" style="--i:8" aria-label="Atidaryti demo: variantas 9, Apple: Glass"></a><div class="vbody"><div class="vhead"><span class="vkey">9</span><h3>Apple: Glass</h3></div><p>Pagal Apple „Liquid Glass“: matinio stiklo plokštės ir plaukiojantis meniu virš jūsų renderio.</p><a class="vopen" href="home.html#design-glass" data-open="glass">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="glass" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="glass" data-step="-1" aria-label="Atimti balsą variantui 9">−</button><b data-man-count>0</b><button type="button" data-man="glass" data-step="1" aria-label="Pridėti balsą variantui 9">+</button></div></div></article>
+<article class="vcard" data-k="pro"><a class="vpic" href="home.html#design-pro" data-open="pro" style="--i:9" aria-label="Atidaryti demo: variantas 10, Apple: Pro Dark"></a><div class="vbody"><div class="vhead"><span class="vkey">10</span><h3>Apple: Pro Dark</h3></div><p>Pagal Apple gaires, tamsi versija: juodas fonas, centruotas tekstas, vienas žydras akcentas, kapsulės formos mygtukai.</p><a class="vopen" href="home.html#design-pro" data-open="pro">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="pro" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="pro" data-step="-1" aria-label="Atimti balsą variantui 10">−</button><b data-man-count>0</b><button type="button" data-man="pro" data-step="1" aria-label="Pridėti balsą variantui 10">+</button></div></div></article>
+<article class="vcard" data-k="price"><a class="vpic" href="home.html#design-price" data-open="price" style="--i:10" aria-label="Atidaryti demo: variantas 11, Open Price"></a><div class="vbody"><div class="vhead"><span class="vkey">11</span><h3>Open Price</h3></div><p>Baltas, ramus, tikslus: plonos linijos, punktyriniai skirtukai, dideli skaičiai, tamsiai žydras mygtukas. DM Sans šriftas.</p><a class="vopen" href="home.html#design-price" data-open="price">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="price" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="price" data-step="-1" aria-label="Atimti balsą variantui 11">−</button><b data-man-count>0</b><button type="button" data-man="price" data-step="1" aria-label="Pridėti balsą variantui 11">+</button></div></div></article>
+<article class="vcard" data-k="who"><a class="vpic" href="home.html#design-who" data-open="who" style="--i:11" aria-label="Atidaryti demo: variantas 12, Who Are You"></a><div class="vbody"><div class="vhead"><span class="vkey">12</span><h3>Who Are You</h3></div><p>Baltas viršus, didelės švelnios plytelės labai apvaliais kampais, tamsiai mėlyni mygtukai, tamsiai žydri akcentai. Plus Jakarta Sans šriftas.</p><a class="vopen" href="home.html#design-who" data-open="who">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="who" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="who" data-step="-1" aria-label="Atimti balsą variantui 12">−</button><b data-man-count>0</b><button type="button" data-man="who" data-step="1" aria-label="Pridėti balsą variantui 12">+</button></div></div></article>
+<article class="vcard" data-k="doors"><a class="vpic" href="home.html#design-doors" data-open="doors" style="--i:12" aria-label="Atidaryti demo: variantas 13, Two Doors"></a><div class="vbody"><div class="vhead"><span class="vkey">13</span><h3>Two Doors</h3></div><p>Tamsus viršus; dvi UNDET spalvos – žydra ir oranžinė – naudojamos kaip pora linijose ir žymose. Kampuotos formos, Outfit šriftas.</p><a class="vopen" href="home.html#design-doors" data-open="doors">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="doors" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="doors" data-step="-1" aria-label="Atimti balsą variantui 13">−</button><b data-man-count>0</b><button type="button" data-man="doors" data-step="1" aria-label="Pridėti balsą variantui 13">+</button></div></div></article>
+<article class="vcard" data-k="proof"><a class="vpic" href="home.html#design-proof" data-open="proof" style="--i:13" aria-label="Atidaryti demo: variantas 14, Proof First"></a><div class="vbody"><div class="vhead"><span class="vkey">14</span><h3>Proof First</h3></div><p>Redakcinis: kairėje sulygiuotos didelės antraštės po stora linija, kvadratiniai kampai, juodi mygtukai. Figtree šriftas.</p><a class="vopen" href="home.html#design-proof" data-open="proof">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="proof" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="proof" data-step="-1" aria-label="Atimti balsą variantui 14">−</button><b data-man-count>0</b><button type="button" data-man="proof" data-step="1" aria-label="Pridėti balsą variantui 14">+</button></div></div></article>
+<article class="vcard" data-k="tour"><a class="vpic" href="home.html#design-tour" data-open="tour" style="--i:14" aria-label="Atidaryti demo: variantas 15, Product Tour"></a><div class="vbody"><div class="vhead"><span class="vkey">15</span><h3>Product Tour</h3></div><p>Šviesiai pilka „darbo vieta“, baltos kortelės, programos lango rėmeliai, žydri mygtukai. IBM Plex Sans šriftas.</p><a class="vopen" href="home.html#design-tour" data-open="tour">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="tour" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="tour" data-step="-1" aria-label="Atimti balsą variantui 15">−</button><b data-man-count>0</b><button type="button" data-man="tour" data-step="1" aria-label="Pridėti balsą variantui 15">+</button></div></div></article>
+<article class="vcard" data-k="old"><a class="vpic" href="home.html#design-old" data-open="old" style="--i:15" aria-label="Atidaryti demo: variantas 0, Original"></a><div class="vbody"><div class="vhead"><span class="vkey">0</span><h3>Original</h3></div><p>Dizainas, koks buvo 2026-11-30 ryte, prieš visus dizaino pakeitimus. Pridėtas palyginimui.</p><a class="vopen" href="home.html#design-old" data-open="old">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="old" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="old" data-step="-1" aria-label="Atimti balsą variantui 0">−</button><b data-man-count>0</b><button type="button" data-man="old" data-step="1" aria-label="Pridėti balsą variantui 0">+</button></div></div></article>
+</div>
+<p class="note">Tai demonstracinė versija: tekstai ir skaičiai puslapiuose yra pasiūlymai, formos nieko nesiunčia. Balsai skaičiuojami be vardų; iš vienos naršyklės balsus galima išsiųsti vieną kartą.</p>
+</div>
+<script>window.UNDET_VOTE={"api": "https://abacus.jasoncameron.dev", "ns": "dv-770mjtu98e2h"}</script>
+<script>
+/* The vote for the look. A person may choose up to MAX designs. No names are stored.
+   Inside claude.ai: one document votes2/<their id> = {choices: [...]}, saved at once and changeable; the owner can add votes by hand (tally2/manual).
+   On a public copy (window.UNDET_VOTE is set): one public counter per design; the choices are sent once and cannot be changed. */
+(function () {
+  var KEYS = ['box', 'night', 'deck', 'flow', 'payback', 'view', 'today', 'clarity', 'glass', 'pro', 'price', 'who', 'doors', 'proof', 'tour', 'old'], NUMS = {box: '1', night: '2', deck: '3', flow: '4', payback: '5', view: '6', today: '7', clarity: '8', glass: '9', pro: '10', price: '11', who: '12', doors: '13', proof: '14', tour: '15', old: '0'}, MAX = 5;      /* first round: the team keeps five designs, so a person may choose up to five */
+  var state = document.getElementById('vstate'), grid = document.getElementById('vgrid'), send = document.getElementById('vsend');
+  if (!state || !grid) return;
+  var cards = {}, votes = {}, manual = {}, counts = null, mine = [], canVote = false, isOwner = false, loaded = false, busy = false, sent = false;
+  var db = null, myId = null, pub = window.UNDET_VOTE || null;
+  KEYS.forEach(function (k) { cards[k] = grid.querySelector('[data-k="' + k + '"]'); });
+  function say(text) { state.textContent = text; }
+  function nums(list) { return list.map(function (k) { return NUMS[k]; }).join(', '); }
+  function clean(list) { return list.filter(function (k, i) { return KEYS.indexOf(k) >= 0 && list.indexOf(k) === i; }).slice(0, MAX); }
+  function totals() {
+    var t = {};
+    KEYS.forEach(function (k) { t[k] = counts ? (counts[k] || 0) : Math.max(0, Math.round(Number(manual[k]) || 0)); });
+    if (!counts) Object.keys(votes).forEach(function (id) { votes[id].forEach(function (k) { t[k] += 1; }); });
+    return t;
+  }
+  function render() {
+    var t = totals(), max = 0, sum = 0;
+    KEYS.forEach(function (k) { max = Math.max(max, t[k]); sum += t[k]; });
+    var cut = KEYS.map(function (k) { return t[k]; }).sort(function (a, b) { return b - a; })[MAX - 1] || 0;
+    KEYS.forEach(function (k) {
+      var c = cards[k], on = mine.indexOf(k) >= 0, b = c.querySelector('.vbtn');
+      c.classList.toggle('is-top', loaded && t[k] > 0 && t[k] >= cut);
+      c.querySelector('[data-count]').textContent = loaded ? t[k] + (t[k] === 1 ? ' balsas' : ' balsai') : '–';
+      c.querySelector('.vbar i').style.width = max ? Math.round(t[k] / max * 100) + '%' : '0';
+      b.disabled = !canVote || busy || sent;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? (pub && !sent ? 'Pasirinkta' : 'Mano balsas') : 'Balsuoti';
+      c.classList.toggle('is-mine', on);
+      c.querySelector('.vman').hidden = !isOwner;
+      c.querySelector('[data-man-count]').textContent = Math.max(0, Math.round(Number(manual[k]) || 0));
+    });
+    if (send) { send.hidden = !pub || sent; send.disabled = !mine.length || busy; }
+    if (!loaded) { if (pub && canVote) say('Balsai kraunami… Rinktis jau galite: iki ' + MAX + ' variantų.'); return; }
+    var line = 'Iš viso balsų: ' + sum + '.';
+    if (sent) line += ' Jūsų balsai išsiųsti: ' + nums(mine) + '. Ačiū!';
+    else if (canVote) line += mine.length ? ' Jūsų pasirinkimai: ' + nums(mine) + '. Galite rinktis iki ' + MAX + '.' : ' Pasirinkite iki ' + MAX + ' variantų.';
+    else line += ' Jūs čia galite tik peržiūrėti: pasakykite savo numerius balsavimo organizatoriui.';
+    if (pub && canVote && mine.length) line += ' Tada paspauskite „Siųsti balsus“: išsiuntus pakeisti nebegalima.';
+    if (isOwner) line += ' Kolegų balsus, pasakytus žodžiu, įrašykite mygtukais „+“ ir „−“.';
+    say(line);
+  }
+  /* a click on "open the demo" remembers the design for the demo pages; every design opens with the same first block */
+  grid.addEventListener('click', function (e) {
+    var open = e.target.closest('[data-open]');
+    if (open) { try { localStorage.setItem('undet-design2', open.getAttribute('data-open')); localStorage.setItem('undet-hero', 'same'); } catch (err) {} return; }
+    var vote = e.target.closest('[data-vote]'), man = e.target.closest('[data-man]');
+    if (vote && canVote && !busy && !sent) {
+      var k = vote.getAttribute('data-vote'), next = mine.filter(function (x) { return x !== k; });
+      if (next.length === mine.length) {
+        if (mine.length >= MAX) { say('Galite pasirinkti iki ' + MAX + ' variantų. Pirmiausia atšaukite vieną pasirinkimą.'); return; }
+        next.push(k);
+      }
+      if (pub) { mine = next; render(); return; }       /* the public copy sends all choices at once */
+      if (!db || !myId) return;
+      var ref = db.doc('votes2/' + myId);
+      busy = true; render();
+      (next.length ? ref.set({ choices: next, at: new Date().toISOString() }) : ref.delete()).catch(function (err) {
+        if (err && err.code === 'invalid_argument') canVote = false;
+        say('Balso įrašyti nepavyko. Pabandykite dar kartą vėliau.');
+      }).then(function () { busy = false; render(); });
+    }
+    if (man && isOwner && !busy && db) {
+      var key = man.getAttribute('data-man'), tally = {};
+      KEYS.forEach(function (x) { tally[x] = Math.max(0, Math.round(Number(manual[x]) || 0)); });
+      tally[key] = Math.max(0, tally[key] + Number(man.getAttribute('data-step')));
+      busy = true; render();
+      db.doc('tally2/manual').set(tally).catch(function () { say('Įrašyti nepavyko. Pabandykite dar kartą vėliau.'); }).then(function () { busy = false; render(); });
+    }
+  });
+
+  /* ---- the public copy: counters of a free counting service, one per design */
+  if (pub) {
+    /* the service allows 30 requests in 10 seconds for one address (a whole office may share one):
+       requests go one after another, and a refused one is tried again after a pause */
+    var wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
+    var one = function (path, n) {
+      return fetch(pub.api + path, { cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) return { value: 0 };
+        if (r.status === 429 && n < 6) return wait(2500 + n * 1500).then(function () { return one(path, n + 1); });
+        if (!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      });
+    };
+    var chain = Promise.resolve();
+    var api = function (path) {
+      var p = chain.then(function () { return one(path, 0); });
+      chain = p.catch(function () {}).then(function () { return wait(220); });
+      return p;
+    };
+    var load = function () {
+      return Promise.all(KEYS.map(function (k) { return api('/get/' + pub.ns + '/' + k).then(function (j) { return [k, Number(j.value) || 0]; }); })).then(function (rows) {
+        counts = {};
+        rows.forEach(function (r) { counts[r[0]] = r[1]; });
+        loaded = true;
+        render();
+      });
+    };
+    try {
+      var saved = JSON.parse(localStorage.getItem('undet-vote-sent') || 'null');
+      if (saved && saved.length) { mine = clean(saved); sent = mine.length > 0; }
+    } catch (err) {}
+    canVote = !sent;
+    if (send) send.addEventListener('click', function () {
+      if (!mine.length || busy || sent) return;
+      busy = true; render();
+      var failed = false;
+      Promise.all(mine.map(function (k) { return api('/hit/' + pub.ns + '/' + k).then(function (j) { return [k, Number(j.value) || 0]; }); })).then(function (rows) {
+        sent = true; canVote = false;
+        counts = counts || {};
+        rows.forEach(function (r) { counts[r[0]] = Math.max(r[1], (counts[r[0]] || 0) + 1); });      /* each answer carries the new count */
+        loaded = true;
+        try { localStorage.setItem('undet-vote-sent', JSON.stringify(mine)); } catch (err) {}
+      }).catch(function () { failed = true; }).then(function () {
+        busy = false; render();
+        if (failed) say('Balsų išsiųsti nepavyko. Pabandykite dar kartą po minutės.');
+      });
+    });
+    render();
+    load().catch(function () { counts = counts || {}; loaded = true; render(); say('Balsų skaičiaus gauti nepavyko. Atnaujinkite puslapį po minutės.'); });
+    return;
+  }
+
+  /* ---- inside claude.ai */
+  if (!window.claude || typeof window.claude.use !== 'function') {
+    say('Balsuoti galima, kai šis puslapis atidarytas per claude.ai nuorodą. Čia galite peržiūrėti variantus.');
+    return;
+  }
+  var timer = setTimeout(function () { if (!loaded) say('Balsų dar nepavyko gauti. Jei esate prisijungę, jie atsiras patys.'); }, 10000);
+  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
+    db = r[0];
+    var user = r[1];
+    if (!db) { clearTimeout(timer); say('Balsuoti gali tik prisijungę žmonės, su kuriais šis puslapis pasidalintas.'); return; }
+    var none = Promise.resolve(null);
+    Promise.all([user ? user.id() : none, user ? user.isOwner() : none, user ? user.can('data.write') : none]).then(function (x) {
+      myId = x[0] || null;
+      isOwner = !!x[1];
+      canVote = !!myId && x[2] !== false;
+      db.collection('votes2').onSnapshot(function (snap) {
+        clearTimeout(timer);
+        votes = {};
+        snap.docs.forEach(function (d) {
+          var v = d.data() || {}, c = clean(Array.isArray(v.choices) ? v.choices : (v.choice ? [v.choice] : []));
+          if (c.length) votes[d.id] = c;
+        });
+        mine = myId && votes[myId] ? votes[myId].slice() : [];
+        loaded = true;
+        render();
+      }, function () { clearTimeout(timer); say('Balsų gauti nepavyko.'); });
+      db.doc('tally2/manual').onSnapshot(function (s) { manual = s.exists ? (s.data() || {}) : {}; render(); }, function () {});
+    });
+  });
+})();
+</script>
