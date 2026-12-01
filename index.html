@@ -33,7 +33,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px
 .vcard.is-mine{border-color:var(--fg);box-shadow:0 0 0 2px var(--fg)}
 .vpic{display:block;aspect-ratio:8/5;background:#0D1319 url(assets/img/design_all.jpg) 0 calc(var(--i)*100%/7)/100% 800% no-repeat}
 .vrev{font-size:13.5px;color:var(--muted)}
-.vcard.is-top .vcount::after{content:" · tarp 5 pirmųjų";color:var(--accent)}
+.vcard.is-top .vcount::after{content:" · tarp 3 pirmųjų";color:var(--accent)}
 .vsendrow{margin:10px 0 0}
 .vsend{background:var(--fg);color:var(--bg)}
 .vsend[hidden]{display:none}
@@ -80,7 +80,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px
 </style>
 <div class="hub">
 <h1>UNDET svetainės dizainas: kuri išvaizda geriausia?</h1>
-<p class="intro">Čia yra 6 naujos undet.com svetainės išvaizdos kryptys ir du variantai palyginimui (7 ir 0). Kiekviena kryptis pastatyta ant to, ką turi tik UNDET: renderių, prezentacijos, CAD aplinkos, tikrų lauko nuotraukų arba tikro taškų debesies. <b>Balsuojame už išvaizdą</b> – spalvas, šriftus, formas, paveikslus ir nuotaiką. Visi variantai rodo tą patį turinį, skiriasi tik išvaizda. Atidarykite variantą, pavartykite kelis puslapius (dizainą galima perjungti juostelėje „Design“ apačioje kairėje), tada pažymėkite iki penkių jums labiausiai patinkančių ir paspauskite „Siųsti balsus“. <b>Tai pirmas etapas:</b> penki daugiausia balsų surinkę variantai keliaus toliau. Prie kiekvieno varianto yra <b>AI balas nuo 1 iki 10</b>. Tai kritiškas dirbtinio intelekto vertinimas pagal penkis kriterijus: išskirtinumą (ar sunku nukopijuoti), aiškumą, UNDET veidą (ar matosi technologijų įmonė ir taškų debesys), tinkamumą visai svetainei ir kvietimą bandyti. Paspauskite balą ir pamatysite, kodėl jis toks. Vertina tas pats AI, kuris šiuos dizainus kūrė, ir tai nuomonė, o ne bandymas su lankytojais, todėl balsuokite pagal savo akį.</p>
+<p class="intro">Čia yra 6 naujos undet.com svetainės išvaizdos kryptys ir du variantai palyginimui (7 ir 0). Kiekviena kryptis pastatyta ant to, ką turi tik UNDET: renderių, prezentacijos, CAD aplinkos, tikrų lauko nuotraukų arba tikro taškų debesies. <b>Balsuojame už išvaizdą</b> – spalvas, šriftus, formas, paveikslus ir nuotaiką. Visi variantai rodo tą patį turinį, skiriasi tik išvaizda. Atidarykite variantą, pavartykite kelis puslapius (dizainą galima perjungti juostelėje „Design“ apačioje kairėje), tada pažymėkite iki trijų jums labiausiai patinkančių ir paspauskite „Siųsti balsus“. <b>Tai pirmas etapas:</b> trys daugiausia balsų surinkę variantai keliaus toliau. Prie kiekvieno varianto yra <b>AI balas nuo 1 iki 10</b>. Tai kritiškas dirbtinio intelekto vertinimas pagal penkis kriterijus: išskirtinumą (ar sunku nukopijuoti), aiškumą, UNDET veidą (ar matosi technologijų įmonė ir taškų debesys), tinkamumą visai svetainei ir kvietimą bandyti. Paspauskite balą ir pamatysite, kodėl jis toks. Vertina tas pats AI, kuris šiuos dizainus kūrė, ir tai nuomonė, o ne bandymas su lankytojais, todėl balsuokite pagal savo akį.</p>
 <p class="vstate" id="vstate" role="status">Balsai kraunami…</p>
 <p class="vsendrow"><button type="button" class="vbtn vsend" id="vsend" hidden>Siųsti balsus</button></p>
 <div class="vgrid" id="vgrid">
@@ -101,7 +101,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px
    Inside claude.ai: one document votes2/<their id> = {choices: [...]}, saved at once and changeable; the owner can add votes by hand (tally2/manual).
    On a public copy (window.UNDET_VOTE is set): one public counter per design; the choices are sent once and cannot be changed. */
 (function () {
-  var KEYS = ['box', 'night', 'deck', 'flow', 'scan', 'view', 'today', 'old'], NUMS = {box: '1', night: '2', deck: '3', flow: '4', scan: '5', view: '6', today: '7', old: '0'}, MAX = 5;      /* first round: the team keeps five designs, so a person may choose up to five */
+  var KEYS = ['box', 'night', 'deck', 'flow', 'scan', 'view', 'today', 'old'], NUMS = {box: '1', night: '2', deck: '3', flow: '4', scan: '5', view: '6', today: '7', old: '0'}, MAX = 3;      /* eight options are left, so a person may choose up to three and the three with most votes go on (his yes of 2026-12-01) */
   var state = document.getElementById('vstate'), grid = document.getElementById('vgrid'), send = document.getElementById('vsend');
   if (!state || !grid) return;
   var cards = {}, votes = {}, manual = {}, counts = null, mine = [], canVote = false, isOwner = false, loaded = false, busy = false, sent = false;
