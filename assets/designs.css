@@ -1245,3 +1245,8 @@
 
 /* all looks: the pale country line on the reseller cards (inline colour from the page template) read at 3.1:1 */
 .ut[style*="#8A9399"]{color:#687178!important}
+
+/* all looks: the headline of the common first block names 2D and 3D, so it is longer; this size keeps it to three lines on a desktop */
+.hero.hero-home.hx-vp h1{font-size:clamp(30px,3.2vw,44px)}
+/* five tabs in one row: the last label is the longest, so it gets a wider column; smaller letters keep every label on one line */
+@media (min-width:561px){.hx-vp .vp-tabs{grid-template-columns:repeat(4,1fr) 1.24fr}.hx-vp .vp-tabs button{font-size:10.5px;padding-left:3px;padding-right:3px;letter-spacing:.03em}}

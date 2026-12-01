@@ -157,6 +157,7 @@
       var prev = cur;
       cur = (i + tabs.length) % tabs.length;
       var t = tabs[cur];
+      vp.classList.toggle('is-all', t.hasAttribute('data-all'));
       tabs.forEach(function (b, k) {
         b.classList.toggle('is-on', k === cur);
         b.classList.remove('is-run');
