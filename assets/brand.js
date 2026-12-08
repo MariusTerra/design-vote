@@ -454,9 +454,8 @@
 
   /* the design switcher for the vote: fifteen directions and the original, over the same pages */
   function switcher() {
-    /* only the looks that stayed in the vote; the others still open by a direct link (#design-<key>) */
-    var LIST = [['box', '1', 'Clipping Box'], ['night', '2', 'Night Scan'], ['deck', '3', 'Presentation'], ['flow', '4', 'Field'], ['scan', '5', 'Scan'],
-      ['view', '6', 'Model Space'], ['today', '7', 'Undet Today+'], ['old', '0', 'Original']];
+    /* the three looks left after the vote of 2026-12-08; the others still open by a direct link (#design-<key>) */
+    var LIST = [['box', '1', 'Clipping Box'], ['flow', '2', 'Field'], ['view', '3', 'Model Space']];
     var bar = doc.createElement('div'), cur = root.getAttribute('data-design') || 'view';
     bar.className = 'dsw';
     bar.setAttribute('role', 'group');

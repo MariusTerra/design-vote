@@ -1,5 +1,5 @@
 <!doctype html><html lang="lt"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UNDET svetainės dizaino balsavimas</title>
+<title>UNDET svetainės dizainas: balsavimo rezultatas</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px
 .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
 .vcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
 .vcard.is-mine{border-color:var(--fg);box-shadow:0 0 0 2px var(--fg)}
-.vpic{display:block;aspect-ratio:8/5;background:#0D1319 url(assets/img/design_all.jpg) 0 calc(var(--i)*100%/7)/100% 800% no-repeat}
+.vpic{display:block;aspect-ratio:8/5;background:#0D1319 url(assets/img/design_all.jpg) 0 calc(var(--i)*100%/2)/100% 300% no-repeat}
 .vrev{font-size:13.5px;color:var(--muted)}
 .vcard.is-top .vcount::after{content:" · tarp 3 pirmųjų";color:var(--accent)}
 .vsendrow{margin:10px 0 0}
@@ -75,182 +75,27 @@ body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px
 .vcard .vai-b p{font-size:13.5px;line-height:1.5;margin:8px 0 0}
 .vcard .vai-b p b{color:var(--fg)}
 .vcard .vai-b .vai-a{font-size:12.5px;margin-top:9px}
+.vplace{font-size:13.5px;font-weight:700;color:var(--accent)}
+.vres{margin:24px 0 0;max-width:820px}
+.vres h3{margin:0 0 8px;font-size:17px}
+.vres table{width:100%;border-collapse:collapse;font-size:14.5px}
+.vres th,.vres td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+.vres th{font-size:12.5px;color:var(--muted);font-weight:700}
+.vres td{color:var(--muted)}
+.vres tr.is-in td{color:var(--fg);font-weight:600}
+.vres td:nth-child(2){font-variant-numeric:tabular-nums}
 @media (max-width:900px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.vgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="hub">
-<h1>UNDET svetainės dizainas: kuri išvaizda geriausia?</h1>
-<p class="intro">Čia yra 6 naujos undet.com svetainės išvaizdos kryptys ir du variantai palyginimui (7 ir 0). Kiekviena kryptis pastatyta ant to, ką turi tik UNDET: renderių, prezentacijos, CAD aplinkos, tikrų lauko nuotraukų arba tikro taškų debesies. <b>Balsuojame už išvaizdą</b> – spalvas, šriftus, formas, paveikslus ir nuotaiką. Visi variantai rodo tą patį turinį, skiriasi tik išvaizda. Atidarykite variantą, pavartykite kelis puslapius (dizainą galima perjungti juostelėje „Design“ apačioje kairėje), tada pažymėkite iki trijų jums labiausiai patinkančių ir paspauskite „Siųsti balsus“. <b>Tai pirmas etapas:</b> trys daugiausia balsų surinkę variantai keliaus toliau. Prie kiekvieno varianto yra <b>AI balas nuo 1 iki 10</b>. Tai kritiškas dirbtinio intelekto vertinimas pagal penkis kriterijus: išskirtinumą (ar sunku nukopijuoti), aiškumą, UNDET veidą (ar matosi technologijų įmonė ir taškų debesys), tinkamumą visai svetainei ir kvietimą bandyti. Paspauskite balą ir pamatysite, kodėl jis toks. Vertina tas pats AI, kuris šiuos dizainus kūrė, ir tai nuomonė, o ne bandymas su lankytojais, todėl balsuokite pagal savo akį.</p>
-<p class="vstate" id="vstate" role="status">Balsai kraunami…</p>
-<p class="vsendrow"><button type="button" class="vbtn vsend" id="vsend" hidden>Siųsti balsus</button></p>
+<h1>UNDET svetainės dizainas: balsavimo rezultatas</h1>
+<p class="intro"><b>Balsavimas baigtas 2026-12-08, ačiū visiems balsavusiems.</b> Iš viso – 32 balsai. Toliau dirbame su trimis išvaizdomis: <b>Clipping Box</b> (11), <b>Field</b> (7) ir <b>Model Space</b> (5). Trečią vietą Model Space dalijosi su Night Scan (taip pat 5 balsai); pasirinkta palikti Model Space. Visi trys variantai rodo tą patį turinį ir skiriasi tik išvaizda: atidarykite variantą ir pavartykite kelis puslapius (dizainą galima perjungti juostelėje „Design“ apačioje kairėje). Prie kiekvieno varianto yra <b>AI balas nuo 1 iki 10</b>: kritiškas dirbtinio intelekto vertinimas pagal penkis kriterijus. Paspauskite balą ir pamatysite, kodėl jis toks. Vertina tas pats AI, kuris šiuos dizainus kūrė; tai nuomonė, o ne bandymas su lankytojais.</p>
+<p class="vstate" id="vstate">Balsavimas baigtas. Iš viso balsų: 32.</p>
 <div class="vgrid" id="vgrid">
-<article class="vcard" data-k="box"><a class="vpic" href="home.html#design-box" data-open="box" style="--i:0" aria-label="Atidaryti demo: variantas 1, Clipping Box"></a><div class="vbody"><div class="vhead"><span class="vkey">1</span><h3>Clipping Box</h3></div><p>Pastatyta ant jūsų renderių: baltas miestas ir žydras taškų debesis fone. Šviesu ir erdvu, Sora šriftas, tamsūs mygtukai, užvedus kortelę ją apibrėžia „iškirpimo dėžės“ rėmelis.</p><details class="vai"><summary><span class="vai-n"><b>8</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:8"></i><b>8</b></div><div><span>Aiškumas</span><i style="--v:8"></i><b>8</b></div><div><span>UNDET veidas</span><i style="--v:8"></i><b>8</b></div><div><span>Visa svetainė</span><i style="--v:7"></i><b>7</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 7,6, suapvalinta iki 8.</p><p><b>Stipru.</b> Renderius turi tik UNDET: baltas miestas su žydru taškų debesimi be žodžių pasako, ką darome. Šviesu, daug oro, tekstas skaitomas lengvai. „Iškirpimo dėžės“ rėmelis paimtas iš pačios programos.</p><p><b>Silpna.</b> Žemiau puslapio viršaus lieka balta svetainė su kortelėmis, kokių yra daug. Renderių yra tik dešimt, todėl tas pats vaizdas kartojasi daugelyje puslapių. Tamsūs mygtukai mažiau primena žydrą UNDET.</p><p><b>Kodėl ne daugiau.</b> Išskirtinumas laikosi ant vieno paveikslo viršuje. Be naujų renderių skirtingiems puslapiams išvaizda greitai pabos.</p></div></details><a class="vopen" href="home.html#design-box" data-open="box">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="box" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="box" data-step="-1" aria-label="Atimti balsą variantui 1">−</button><b data-man-count>0</b><button type="button" data-man="box" data-step="1" aria-label="Pridėti balsą variantui 1">+</button></div></div></article>
-<article class="vcard" data-k="night"><a class="vpic" href="home.html#design-night" data-open="night" style="--i:1" aria-label="Atidaryti demo: variantas 2, Night Scan"></a><div class="vbody"><div class="vhead"><span class="vkey">2</span><h3>Night Scan</h3></div><p>Pastatyta ant naktinės renderio versijos: tamsus miestas, švytintis žydras debesis, lazerio linija po puslapių viršumi. Space Grotesk šriftas.</p><details class="vai"><summary><span class="vai-n"><b>7</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:8"></i><b>8</b></div><div><span>Aiškumas</span><i style="--v:6"></i><b>6</b></div><div><span>UNDET veidas</span><i style="--v:8"></i><b>8</b></div><div><span>Visa svetainė</span><i style="--v:6"></i><b>6</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 7,0, suapvalinta iki 7.</p><p><b>Stipru.</b> Švytintis žydras debesis tamsiame mieste yra įsimintiniausias pirmas ekranas iš visų. Aiškiai atrodo kaip technologijų įmonė. Lazerio linija po puslapių viršumi yra smulki, bet sava detalė.</p><p><b>Silpna.</b> Ilgi tekstai (straipsniai, taisyklės) tamsiame fone vargina akis. Formų laukai lieka balti, todėl formų puslapiuose kontrastas rėžia. Tamsi tema tarp programų svetainių nėra reta, tad išskiria ne ji, o renderis. Naktinis vaizdas pagamintas iš dieninio renderio; reikia tikro naktinio.</p><p><b>Kodėl ne daugiau.</b> Gražiausias pirmą minutę, bet sunkiausiai skaitomas ilgiau. Tinka ne visiems puslapiams vienodai.</p></div></details><a class="vopen" href="home.html#design-night" data-open="night">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="night" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="night" data-step="-1" aria-label="Atimti balsą variantui 2">−</button><b data-man-count>0</b><button type="button" data-man="night" data-step="1" aria-label="Pridėti balsą variantui 2">+</button></div></div></article>
-<article class="vcard" data-k="deck"><a class="vpic" href="home.html#design-deck" data-open="deck" style="--i:2" aria-label="Atidaryti demo: variantas 3, Presentation"></a><div class="vbody"><div class="vhead"><span class="vkey">3</span><h3>Presentation</h3></div><p>Pastatyta ant jūsų klientų prezentacijos: balta, tamsiai mėlynos plokštės dideliais kampais, žydros numeruotos antraštėlės, šviesios plytelės. Inter šriftas.</p><details class="vai"><summary><span class="vai-n"><b>7</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:4"></i><b>4</b></div><div><span>Aiškumas</span><i style="--v:9"></i><b>9</b></div><div><span>UNDET veidas</span><i style="--v:6"></i><b>6</b></div><div><span>Visa svetainė</span><i style="--v:9"></i><b>9</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 7,0, suapvalinta iki 7.</p><p><b>Stipru.</b> Ramiausia ir švariausia išvaizda, skaityti lengviausia. Sutampa su klientų prezentacija, todėl svetainė ir pardavimo medžiaga atrodo kaip viena visuma. Tinka visiems puslapiams be papildomo darbo.</p><p><b>Silpna.</b> Balta, tamsiai mėlyna ir Inter šriftas: taip atrodo labai daug verslo svetainių. Kol nepamatai programos paveikslų, niekas neprimena taškų debesų ar skenavimo. Tokį stilių galima atkartoti per dieną.</p><p><b>Kodėl ne daugiau.</b> Saugiausias pasirinkimas, bet mažiausiai įsimenamas iš šešių krypčių, o išskirtinumas yra pagrindinis reikalavimas.</p></div></details><a class="vopen" href="home.html#design-deck" data-open="deck">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="deck" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="deck" data-step="-1" aria-label="Atimti balsą variantui 3">−</button><b data-man-count>0</b><button type="button" data-man="deck" data-step="1" aria-label="Pridėti balsą variantui 3">+</button></div></div></article>
-<article class="vcard" data-k="flow"><a class="vpic" href="home.html#design-flow" data-open="flow" style="--i:3" aria-label="Atidaryti demo: variantas 4, Field"></a><div class="vbody"><div class="vhead"><span class="vkey">4</span><h3>Field</h3></div><p>Pastatyta ant tikrų mūsų darbo nuotraukų: skeneris objekte ir dronas, nudažyti mėlynu tonu, guli už kiekvieno puslapio viršaus ir tamsių juostų. Baltas tekstas, Red Hat Display šriftas.</p><details class="vai"><summary><span class="vai-n"><b>6</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:6"></i><b>6</b></div><div><span>Aiškumas</span><i style="--v:6"></i><b>6</b></div><div><span>UNDET veidas</span><i style="--v:6"></i><b>6</b></div><div><span>Visa svetainė</span><i style="--v:6"></i><b>6</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 6,2, suapvalinta iki 6.</p><p><b>Stipru.</b> Tikros mūsų darbo nuotraukos: skeneris objekte, dronas. Matosi, kad svetainę daro žmonės, kurie patys skenuoja. Tokių nuotraukų kitas neturi.</p><p><b>Silpna.</b> Nuotrauka su mėlynu tonu yra įprastas svetainių sprendimas, todėl pati forma nėra reta. Iš pirmo žvilgsnio primena skenavimo paslaugų įmonę, o ne programinės įrangos kūrėją. Dabar kartojasi tik dvi nuotraukos, vienoje atpažįstamas skenerio gamintojas. Tekstas ant nuotraukos skaitomas sunkiau nei lygiame fone.</p><p><b>Kodėl ne daugiau.</b> Rodo patirtį, bet ne produktą. Be 6–8 gerų kadrų rinkinio visi puslapiai atrodys vienodai.</p></div></details><a class="vopen" href="home.html#design-flow" data-open="flow">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="flow" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="flow" data-step="-1" aria-label="Atimti balsą variantui 4">−</button><b data-man-count>0</b><button type="button" data-man="flow" data-step="1" aria-label="Pridėti balsą variantui 4">+</button></div></div></article>
-<article class="vcard" data-k="scan"><a class="vpic" href="home.html#design-scan" data-open="scan" style="--i:4" aria-label="Atidaryti demo: variantas 5, Scan"></a><div class="vbody"><div class="vhead"><span class="vkey">5</span><h3>Scan</h3></div><p>Pastatyta ant tikro taškų debesies: pilkas skenuotas planas už kiekvieno puslapio viršaus, po juo – matavimo skalė. Paveikslai pilki kaip intensyvumo režime, o užvedus pelę atsiranda tikros spalvos. Balta, juoda ir viena žydra, Hanken Grotesk šriftas.</p><details class="vai"><summary><span class="vai-n"><b>7</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:9"></i><b>9</b></div><div><span>Aiškumas</span><i style="--v:7"></i><b>7</b></div><div><span>UNDET veidas</span><i style="--v:7"></i><b>7</b></div><div><span>Visa svetainė</span><i style="--v:6"></i><b>6</b></div><div><span>Kvietimas bandyti</span><i style="--v:6"></i><b>6</b></div></div><p class="vai-a">Vidurkis 7,0, suapvalinta iki 7.</p><p><b>Stipru.</b> Fonas yra tikri skenavimo duomenys: to nenusipirksi kartu su šablonu. Spalvų mažai, todėl dėmesys tenka programos vaizdams. Pilki paveikslai, kurie nusispalvina užvedus pelę, primena intensyvumo ir spalvų režimus pačioje programoje.</p><p><b>Silpna.</b> Telefone pelės nėra, tad ten šio efekto nelieka. Pilki programos vaizdai atrodo mažiau gyvi ir slepia spalvų režimus, kurie yra vienas produkto privalumų. Juodi mygtukai ir pilka nuotaika yra toli nuo žydros UNDET. Visur kartojasi tas pats debesis, jį dar reikia pakeisti savais skenuotais objektais.</p><p><b>Kodėl ne daugiau.</b> Išskirtiniausia idėja, bet dar neišbaigta: reikia savų debesų kiekvienai temai ir sprendimo telefonui.</p></div></details><a class="vopen" href="home.html#design-scan" data-open="scan">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="scan" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="scan" data-step="-1" aria-label="Atimti balsą variantui 5">−</button><b data-man-count>0</b><button type="button" data-man="scan" data-step="1" aria-label="Pridėti balsą variantui 5">+</button></div></div></article>
-<article class="vcard" data-k="view"><a class="vpic" href="home.html#design-view" data-open="view" style="--i:5" aria-label="Atidaryti demo: variantas 6, Model Space"></a><div class="vbody"><div class="vhead"><span class="vkey">6</span><h3>Model Space</h3></div><p>Pastatyta ant CAD darbo aplinkos: tamsi modelio erdvė viršuje, šviesus lapas turiniui, iškirpimo dėžės kampai, kryželis ant paveikslų. Platus Archivo šriftas.</p><details class="vai"><summary><span class="vai-n"><b>8</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:8"></i><b>8</b></div><div><span>Aiškumas</span><i style="--v:7"></i><b>7</b></div><div><span>UNDET veidas</span><i style="--v:8"></i><b>8</b></div><div><span>Visa svetainė</span><i style="--v:8"></i><b>8</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 7,6, suapvalinta iki 8.</p><p><b>Stipru.</b> CAD darbo aplinka (tamsi modelio erdvė, iškirpimo dėžės kampai, kryželis) yra vaizdas, kurį mūsų pirkėjas mato kasdien. Labiausiai išbaigta: visos svetainės dalys kurtos būtent šiai išvaizdai. Tamsus viršus ir šviesus turinys leidžia ir nustebinti, ir patogiai skaityti.</p><p><b>Silpna.</b> CAD ornamentų daug (kampai, kryželiai, tinklelis), dalis lankytojų juos matys kaip triukšmą. Platus Archivo šriftas sunkus ilgose antraštėse. Viršuje nėra nei renderio, nei nuotraukos: viskas laikosi ant grafikos, kurią įgudęs dizaineris gali pakartoti.</p><p><b>Kodėl ne daugiau.</b> Stipriausia kaip sistema, bet pirmas įspūdis silpnesnis nei variantuose su renderiu.</p></div></details><a class="vopen" href="home.html#design-view" data-open="view">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="view" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="view" data-step="-1" aria-label="Atimti balsą variantui 6">−</button><b data-man-count>0</b><button type="button" data-man="view" data-step="1" aria-label="Pridėti balsą variantui 6">+</button></div></div></article>
-<article class="vcard" data-k="today"><a class="vpic" href="home.html#design-today" data-open="today" style="--i:6" aria-label="Atidaryti demo: variantas 7, Undet Today+"></a><div class="vbody"><div class="vhead"><span class="vkey">7</span><h3>Undet Today+</h3></div><p>Palyginimui: arčiausiai dabartinės undet.com. Arial, pilka ir žydra, renderis fone, mėlyni ir oranžiniai mygtukai, meniu didžiosiomis raidėmis.</p><details class="vai"><summary><span class="vai-n"><b>6</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:3"></i><b>3</b></div><div><span>Aiškumas</span><i style="--v:7"></i><b>7</b></div><div><span>UNDET veidas</span><i style="--v:7"></i><b>7</b></div><div><span>Visa svetainė</span><i style="--v:8"></i><b>8</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 6,4, suapvalinta iki 6.</p><p><b>Stipru.</b> Esami klientai svetainę atpažins iš karto: tos pačios spalvos ir ta pati tvarka. Mažiausia rizika ką nors sugadinti. Veikia visuose puslapiuose.</p><p><b>Silpna.</b> Arial, pilka spalva, mėlyni ir oranžiniai mygtukai atrodo senstelėję. Neparodo, kad esame technologijų įmonė. Nukopijuoti lengviausia iš visų.</p><p><b>Kodėl ne daugiau.</b> Tai sutvarkyta dabartinė svetainė, o ne nauja išvaizda. Įdėta palyginimui.</p></div></details><a class="vopen" href="home.html#design-today" data-open="today">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="today" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="today" data-step="-1" aria-label="Atimti balsą variantui 7">−</button><b data-man-count>0</b><button type="button" data-man="today" data-step="1" aria-label="Pridėti balsą variantui 7">+</button></div></div></article>
-<article class="vcard" data-k="old"><a class="vpic" href="home.html#design-old" data-open="old" style="--i:7" aria-label="Atidaryti demo: variantas 0, Original"></a><div class="vbody"><div class="vhead"><span class="vkey">0</span><h3>Original</h3></div><p>Palyginimui: dizainas, koks buvo 2026-11-30 ryte, prieš visus dizaino pakeitimus.</p><details class="vai"><summary><span class="vai-n"><b>5</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:2"></i><b>2</b></div><div><span>Aiškumas</span><i style="--v:7"></i><b>7</b></div><div><span>UNDET veidas</span><i style="--v:4"></i><b>4</b></div><div><span>Visa svetainė</span><i style="--v:8"></i><b>8</b></div><div><span>Kvietimas bandyti</span><i style="--v:6"></i><b>6</b></div></div><p class="vai-a">Vidurkis 5,4, suapvalinta iki 5.</p><p><b>Stipru.</b> Tvarkinga ir aiški, viskas savo vietoje. Viršuje yra renderis.</p><p><b>Silpna.</b> Atrodo kaip dar viena pagal šabloną ar AI sukurta svetainė: be savo veido ir beveik be judesio. Niekas neįsimena.</p><p><b>Kodėl ne daugiau.</b> Būtent dėl šios išvaizdos ir pradėtas dizaino darbas. Įdėta tik palyginimui.</p></div></details><a class="vopen" href="home.html#design-old" data-open="old">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i></i></div><div class="vrow"><span class="vcount" data-count>–</span><button type="button" class="vbtn" data-vote="old" aria-pressed="false" disabled>Balsuoti</button></div><div class="vman" hidden><span>Įrašyti ranka:</span><button type="button" data-man="old" data-step="-1" aria-label="Atimti balsą variantui 0">−</button><b data-man-count>0</b><button type="button" data-man="old" data-step="1" aria-label="Pridėti balsą variantui 0">+</button></div></div></article>
+<article class="vcard" data-k="box"><a class="vpic" href="home.html#design-box" style="--i:0" aria-label="Atidaryti demo: Clipping Box"></a><div class="vbody"><div class="vhead"><span class="vkey">1</span><h3>Clipping Box</h3></div><p>Pastatyta ant jūsų renderių: baltas miestas ir žydras taškų debesis fone. Šviesu ir erdvu, Sora šriftas, tamsūs mygtukai, užvedus kortelę ją apibrėžia „iškirpimo dėžės“ rėmelis.</p><details class="vai"><summary><span class="vai-n"><b>8</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:8"></i><b>8</b></div><div><span>Aiškumas</span><i style="--v:8"></i><b>8</b></div><div><span>UNDET veidas</span><i style="--v:8"></i><b>8</b></div><div><span>Visa svetainė</span><i style="--v:7"></i><b>7</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 7,6, suapvalinta iki 8.</p><p><b>Stipru.</b> Renderius turi tik UNDET: baltas miestas su žydru taškų debesimi be žodžių pasako, ką darome. Šviesu, daug oro, tekstas skaitomas lengvai. „Iškirpimo dėžės“ rėmelis paimtas iš pačios programos.</p><p><b>Silpna.</b> Žemiau puslapio viršaus lieka balta svetainė su kortelėmis, kokių yra daug. Renderių yra tik dešimt, todėl tas pats vaizdas kartojasi daugelyje puslapių. Tamsūs mygtukai mažiau primena žydrą UNDET.</p><p><b>Kodėl ne daugiau.</b> Išskirtinumas laikosi ant vieno paveikslo viršuje. Be naujų renderių skirtingiems puslapiams išvaizda greitai pabos.</p></div></details><a class="vopen" href="home.html#design-box">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i style="width:100%"></i></div><div class="vrow"><span class="vcount">11 balsų</span><span class="vplace">1 vieta</span></div></div></article>
+<article class="vcard" data-k="flow"><a class="vpic" href="home.html#design-flow" style="--i:1" aria-label="Atidaryti demo: Field"></a><div class="vbody"><div class="vhead"><span class="vkey">2</span><h3>Field</h3></div><p>Pastatyta ant tikrų mūsų darbo nuotraukų: skeneris objekte ir dronas, nudažyti mėlynu tonu, guli už kiekvieno puslapio viršaus ir tamsių juostų. Baltas tekstas, Red Hat Display šriftas.</p><details class="vai"><summary><span class="vai-n"><b>6</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:6"></i><b>6</b></div><div><span>Aiškumas</span><i style="--v:6"></i><b>6</b></div><div><span>UNDET veidas</span><i style="--v:6"></i><b>6</b></div><div><span>Visa svetainė</span><i style="--v:6"></i><b>6</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 6,2, suapvalinta iki 6.</p><p><b>Stipru.</b> Tikros mūsų darbo nuotraukos: skeneris objekte, dronas. Matosi, kad svetainę daro žmonės, kurie patys skenuoja. Tokių nuotraukų kitas neturi.</p><p><b>Silpna.</b> Nuotrauka su mėlynu tonu yra įprastas svetainių sprendimas, todėl pati forma nėra reta. Iš pirmo žvilgsnio primena skenavimo paslaugų įmonę, o ne programinės įrangos kūrėją. Dabar kartojasi tik dvi nuotraukos, vienoje atpažįstamas skenerio gamintojas. Tekstas ant nuotraukos skaitomas sunkiau nei lygiame fone.</p><p><b>Kodėl ne daugiau.</b> Rodo patirtį, bet ne produktą. Be 6–8 gerų kadrų rinkinio visi puslapiai atrodys vienodai.</p></div></details><a class="vopen" href="home.html#design-flow">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i style="width:64%"></i></div><div class="vrow"><span class="vcount">7 balsai</span><span class="vplace">2 vieta</span></div></div></article>
+<article class="vcard" data-k="view"><a class="vpic" href="home.html#design-view" style="--i:2" aria-label="Atidaryti demo: Model Space"></a><div class="vbody"><div class="vhead"><span class="vkey">3</span><h3>Model Space</h3></div><p>Pastatyta ant CAD darbo aplinkos: tamsi modelio erdvė viršuje, šviesus lapas turiniui, iškirpimo dėžės kampai, kryželis ant paveikslų. Platus Archivo šriftas.</p><details class="vai"><summary><span class="vai-n"><b>8</b>/10</span><span class="vai-l">AI vertinimas</span><span class="vai-q">Kodėl?</span></summary><div class="vai-b"><div class="vai-c"><div><span>Išskirtinumas</span><i style="--v:8"></i><b>8</b></div><div><span>Aiškumas</span><i style="--v:7"></i><b>7</b></div><div><span>UNDET veidas</span><i style="--v:8"></i><b>8</b></div><div><span>Visa svetainė</span><i style="--v:8"></i><b>8</b></div><div><span>Kvietimas bandyti</span><i style="--v:7"></i><b>7</b></div></div><p class="vai-a">Vidurkis 7,6, suapvalinta iki 8.</p><p><b>Stipru.</b> CAD darbo aplinka (tamsi modelio erdvė, iškirpimo dėžės kampai, kryželis) yra vaizdas, kurį mūsų pirkėjas mato kasdien. Labiausiai išbaigta: visos svetainės dalys kurtos būtent šiai išvaizdai. Tamsus viršus ir šviesus turinys leidžia ir nustebinti, ir patogiai skaityti.</p><p><b>Silpna.</b> CAD ornamentų daug (kampai, kryželiai, tinklelis), dalis lankytojų juos matys kaip triukšmą. Platus Archivo šriftas sunkus ilgose antraštėse. Viršuje nėra nei renderio, nei nuotraukos: viskas laikosi ant grafikos, kurią įgudęs dizaineris gali pakartoti.</p><p><b>Kodėl ne daugiau.</b> Stipriausia kaip sistema, bet pirmas įspūdis silpnesnis nei variantuose su renderiu.</p></div></details><a class="vopen" href="home.html#design-view">Atidaryti demo šiuo dizainu →</a><div class="vbar"><i style="width:45%"></i></div><div class="vrow"><span class="vcount">5 balsai</span><span class="vplace">3 vieta</span></div></div></article>
 </div>
-<p class="note">Tai demonstracinė versija: tekstai ir skaičiai puslapiuose yra pasiūlymai, formos nieko nesiunčia. Balsai skaičiuojami be vardų; iš vienos naršyklės balsus galima išsiųsti vieną kartą.</p>
+<div class="vres"><h3>Visi pirmo etapo balsai</h3><table><thead><tr><th>Variantas</th><th>Balsai</th><th>Kas toliau</th></tr></thead><tbody><tr class="is-in"><td>Clipping Box</td><td>11</td><td>Lieka</td></tr><tr class="is-in"><td>Field</td><td>7</td><td>Lieka</td></tr><tr class="is-in"><td>Model Space</td><td>5</td><td>Lieka</td></tr><tr><td>Night Scan</td><td>5</td><td>Lygiosios dėl trečios vietos, nepalikta</td></tr><tr><td>Undet Today+</td><td>2</td><td>Išimta</td></tr><tr><td>Presentation</td><td>1</td><td>Išimta</td></tr><tr><td>Scan</td><td>1</td><td>Išimta</td></tr><tr><td>Original</td><td>0</td><td>Išimta</td></tr></tbody></table></div>
+<p class="note">Tai demonstracinė versija: tekstai ir skaičiai puslapiuose yra pasiūlymai, formos nieko nesiunčia.</p>
 </div>
-<script>window.UNDET_VOTE={"api": "https://abacus.jasoncameron.dev", "ns": "dv-770mjtu98e2h"}</script>
-<script>
-/* The vote for the look. A person may choose up to MAX designs. No names are stored.
-   Inside claude.ai: one document votes2/<their id> = {choices: [...]}, saved at once and changeable; the owner can add votes by hand (tally2/manual).
-   On a public copy (window.UNDET_VOTE is set): one public counter per design; the choices are sent once and cannot be changed. */
-(function () {
-  var KEYS = ['box', 'night', 'deck', 'flow', 'scan', 'view', 'today', 'old'], NUMS = {box: '1', night: '2', deck: '3', flow: '4', scan: '5', view: '6', today: '7', old: '0'}, MAX = 3;      /* eight options are left, so a person may choose up to three and the three with most votes go on (his yes of 2026-12-01) */
-  var state = document.getElementById('vstate'), grid = document.getElementById('vgrid'), send = document.getElementById('vsend');
-  if (!state || !grid) return;
-  var cards = {}, votes = {}, manual = {}, counts = null, mine = [], canVote = false, isOwner = false, loaded = false, busy = false, sent = false;
-  var db = null, myId = null, pub = window.UNDET_VOTE || null;
-  KEYS.forEach(function (k) { cards[k] = grid.querySelector('[data-k="' + k + '"]'); });
-  function say(text) { state.textContent = text; }
-  function nums(list) { return list.map(function (k) { return NUMS[k]; }).join(', '); }
-  function clean(list) { return list.filter(function (k, i) { return KEYS.indexOf(k) >= 0 && list.indexOf(k) === i; }).slice(0, MAX); }
-  function totals() {
-    var t = {};
-    KEYS.forEach(function (k) { t[k] = counts ? (counts[k] || 0) : Math.max(0, Math.round(Number(manual[k]) || 0)); });
-    if (!counts) Object.keys(votes).forEach(function (id) { votes[id].forEach(function (k) { t[k] += 1; }); });
-    return t;
-  }
-  function render() {
-    var t = totals(), max = 0, sum = 0;
-    KEYS.forEach(function (k) { max = Math.max(max, t[k]); sum += t[k]; });
-    var cut = KEYS.map(function (k) { return t[k]; }).sort(function (a, b) { return b - a; })[MAX - 1] || 0;
-    KEYS.forEach(function (k) {
-      var c = cards[k], on = mine.indexOf(k) >= 0, b = c.querySelector('.vbtn');
-      c.classList.toggle('is-top', loaded && t[k] > 0 && t[k] >= cut);
-      c.querySelector('[data-count]').textContent = loaded ? t[k] + (t[k] === 1 ? ' balsas' : ' balsai') : '–';
-      c.querySelector('.vbar i').style.width = max ? Math.round(t[k] / max * 100) + '%' : '0';
-      b.disabled = !canVote || busy || sent;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
-      b.textContent = on ? (pub && !sent ? 'Pasirinkta' : 'Mano balsas') : 'Balsuoti';
-      c.classList.toggle('is-mine', on);
-      c.querySelector('.vman').hidden = !isOwner;
-      c.querySelector('[data-man-count]').textContent = Math.max(0, Math.round(Number(manual[k]) || 0));
-    });
-    if (send) { send.hidden = !pub || sent; send.disabled = !mine.length || busy; }
-    if (!loaded) { if (pub && canVote) say('Balsai kraunami… Rinktis jau galite: iki ' + MAX + ' variantų.'); return; }
-    var line = 'Iš viso balsų: ' + sum + '.';
-    if (sent) line += ' Jūsų balsai išsiųsti: ' + nums(mine) + '. Ačiū!';
-    else if (canVote) line += mine.length ? ' Jūsų pasirinkimai: ' + nums(mine) + '. Galite rinktis iki ' + MAX + '.' : ' Pasirinkite iki ' + MAX + ' variantų.';
-    else line += ' Jūs čia galite tik peržiūrėti: pasakykite savo numerius balsavimo organizatoriui.';
-    if (pub && canVote && mine.length) line += ' Tada paspauskite „Siųsti balsus“: išsiuntus pakeisti nebegalima.';
-    if (isOwner) line += ' Kolegų balsus, pasakytus žodžiu, įrašykite mygtukais „+“ ir „−“.';
-    say(line);
-  }
-  /* a click on "open the demo" remembers the design for the demo pages; every design opens with the same first block */
-  grid.addEventListener('click', function (e) {
-    var open = e.target.closest('[data-open]');
-    if (open) { try { localStorage.setItem('undet-design2', open.getAttribute('data-open')); localStorage.setItem('undet-hero', 'same'); } catch (err) {} return; }
-    var vote = e.target.closest('[data-vote]'), man = e.target.closest('[data-man]');
-    if (vote && canVote && !busy && !sent) {
-      var k = vote.getAttribute('data-vote'), next = mine.filter(function (x) { return x !== k; });
-      if (next.length === mine.length) {
-        if (mine.length >= MAX) { say('Galite pasirinkti iki ' + MAX + ' variantų. Pirmiausia atšaukite vieną pasirinkimą.'); return; }
-        next.push(k);
-      }
-      if (pub) { mine = next; render(); return; }       /* the public copy sends all choices at once */
-      if (!db || !myId) return;
-      var ref = db.doc('votes2/' + myId);
-      busy = true; render();
-      (next.length ? ref.set({ choices: next, at: new Date().toISOString() }) : ref.delete()).catch(function (err) {
-        if (err && err.code === 'invalid_argument') canVote = false;
-        say('Balso įrašyti nepavyko. Pabandykite dar kartą vėliau.');
-      }).then(function () { busy = false; render(); });
-    }
-    if (man && isOwner && !busy && db) {
-      var key = man.getAttribute('data-man'), tally = {};
-      KEYS.forEach(function (x) { tally[x] = Math.max(0, Math.round(Number(manual[x]) || 0)); });
-      tally[key] = Math.max(0, tally[key] + Number(man.getAttribute('data-step')));
-      busy = true; render();
-      db.doc('tally2/manual').set(tally).catch(function () { say('Įrašyti nepavyko. Pabandykite dar kartą vėliau.'); }).then(function () { busy = false; render(); });
-    }
-  });
-
-  /* ---- the public copy: counters of a free counting service, one per design */
-  if (pub) {
-    /* the service allows 30 requests in 10 seconds for one address (a whole office may share one):
-       requests go one after another, and a refused one is tried again after a pause */
-    var wait = function (ms) { return new Promise(function (res) { setTimeout(res, ms); }); };
-    var one = function (path, n) {
-      return fetch(pub.api + path, { cache: 'no-store' }).then(function (r) {
-        if (r.status === 404) return { value: 0 };
-        if (r.status === 429 && n < 6) return wait(2500 + n * 1500).then(function () { return one(path, n + 1); });
-        if (!r.ok) throw new Error('status ' + r.status);
-        return r.json();
-      });
-    };
-    var chain = Promise.resolve();
-    var api = function (path) {
-      var p = chain.then(function () { return one(path, 0); });
-      chain = p.catch(function () {}).then(function () { return wait(220); });
-      return p;
-    };
-    var load = function () {
-      return Promise.all(KEYS.map(function (k) { return api('/get/' + pub.ns + '/' + k).then(function (j) { return [k, Number(j.value) || 0]; }); })).then(function (rows) {
-        counts = {};
-        rows.forEach(function (r) { counts[r[0]] = r[1]; });
-        loaded = true;
-        render();
-      });
-    };
-    try {
-      var saved = JSON.parse(localStorage.getItem('undet-vote-sent') || 'null');
-      if (saved && saved.length) { mine = clean(saved); sent = mine.length > 0; }
-    } catch (err) {}
-    canVote = !sent;
-    if (send) send.addEventListener('click', function () {
-      if (!mine.length || busy || sent) return;
-      busy = true; render();
-      var failed = false;
-      Promise.all(mine.map(function (k) { return api('/hit/' + pub.ns + '/' + k).then(function (j) { return [k, Number(j.value) || 0]; }); })).then(function (rows) {
-        sent = true; canVote = false;
-        counts = counts || {};
-        rows.forEach(function (r) { counts[r[0]] = Math.max(r[1], (counts[r[0]] || 0) + 1); });      /* each answer carries the new count */
-        loaded = true;
-        try { localStorage.setItem('undet-vote-sent', JSON.stringify(mine)); } catch (err) {}
-      }).catch(function () { failed = true; }).then(function () {
-        busy = false; render();
-        if (failed) say('Balsų išsiųsti nepavyko. Pabandykite dar kartą po minutės.');
-      });
-    });
-    render();
-    load().catch(function () { counts = counts || {}; loaded = true; render(); say('Balsų skaičiaus gauti nepavyko. Atnaujinkite puslapį po minutės.'); });
-    return;
-  }
-
-  /* ---- inside claude.ai */
-  if (!window.claude || typeof window.claude.use !== 'function') {
-    say('Balsuoti galima, kai šis puslapis atidarytas per claude.ai nuorodą. Čia galite peržiūrėti variantus.');
-    return;
-  }
-  var timer = setTimeout(function () { if (!loaded) say('Balsų dar nepavyko gauti. Jei esate prisijungę, jie atsiras patys.'); }, 10000);
-  Promise.all([window.claude.use('db'), window.claude.use('user')]).then(function (r) {
-    db = r[0];
-    var user = r[1];
-    if (!db) { clearTimeout(timer); say('Balsuoti gali tik prisijungę žmonės, su kuriais šis puslapis pasidalintas.'); return; }
-    var none = Promise.resolve(null);
-    Promise.all([user ? user.id() : none, user ? user.isOwner() : none, user ? user.can('data.write') : none]).then(function (x) {
-      myId = x[0] || null;
-      isOwner = !!x[1];
-      canVote = !!myId && x[2] !== false;
-      db.collection('votes2').onSnapshot(function (snap) {
-        clearTimeout(timer);
-        votes = {};
-        snap.docs.forEach(function (d) {
-          var v = d.data() || {}, c = clean(Array.isArray(v.choices) ? v.choices : (v.choice ? [v.choice] : []));
-          if (c.length) votes[d.id] = c;
-        });
-        mine = myId && votes[myId] ? votes[myId].slice() : [];
-        loaded = true;
-        render();
-      }, function () { clearTimeout(timer); say('Balsų gauti nepavyko.'); });
-      db.doc('tally2/manual').onSnapshot(function (s) { manual = s.exists ? (s.data() || {}) : {}; render(); }, function () {});
-    });
-  });
-})();
-</script>
