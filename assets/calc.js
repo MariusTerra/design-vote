@@ -68,7 +68,7 @@
       range(u + 'h', 'Hours per person per week on point cloud work', 4, 40, 1, 20, 'h') +
       range(u + 'r', 'Cost of one working hour', 5, 150, 5, 35, '€', 'Salary and overheads — or your billing rate.') +
       '<div class="fld"><label>Productivity gain with ' + product + '</label>' +
-      seg('gain', [['10', '+10%', 'minimum'], ['30', '+30%', L[0]], ['50', '+50%', L[1]], ['100', '2×', L[2]]], '50') +
+      seg('gain', [['10', '+10%', 'minimum'], ['30', '+30%', L[0]], ['50', '+50%', L[1]], ['100', '2×', L[2]]], '30') +
       '<small>' + (root.dataset.note || 'These are scenarios, not promises. Test your own number in the free trial.') + '</small></div></div>' +
       '<div class="calc-out"><h3>What it is worth per year</h3><div class="big" data-o="net"></div>' +
       '<div data-o="bars"></div><div class="kpis">' +
