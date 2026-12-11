@@ -1329,6 +1329,8 @@
 .cmpt td{vertical-align:middle}
 .cmp small.plain{color:var(--grey);font-weight:500;letter-spacing:0;text-transform:none;font-family:inherit;font-size:13px}
 .cmpt tr.fl td{border-top:2px solid var(--ink)}
+.cmpt .na{font-size:12.5px;color:var(--grey);font-weight:500}
+.cmpt td:first-child{width:27%}
 .team.wide .cmp{max-width:900px}
 .team>.micro{max-width:900px;margin:14px auto 0}
 @media (max-width:560px){.cmpt th,.cmpt td{padding:10px 6px;font-size:13.5px}.cmpt td:first-child{width:36%}.cmpt th{font-size:10.5px}}
