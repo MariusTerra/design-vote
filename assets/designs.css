@@ -1322,16 +1322,13 @@
 @media (max-width:980px){.whyg{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:repeat(3,1fr);row-gap:22px}.tl::before{display:none}}
 @media (max-width:560px){.whyg{grid-template-columns:1fr}.tl{grid-template-columns:1fr;row-gap:0;margin-top:30px}.tl li{padding:0 0 16px 28px}.tl li::before{top:3px}
   .tl li:not(:last-child)::after{content:"";position:absolute;left:6px;top:18px;bottom:0;width:2px;background:rgba(255,255,255,.28)}}
-/* ---- team licences in two ways, side by side: one licence per person, or shared licences */
-.team2{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;text-align:left}
-.teamc{background:#fff;border:1px solid var(--line);border-top:3px solid var(--model);border-radius:12px;padding:22px 22px 20px;display:flex;flex-direction:column}
-.teamc h4{font-size:19px;margin:6px 0 6px;color:var(--ink)}
-.teamc>p{color:var(--grey);font-size:15.5px;line-height:1.5;margin:0 0 16px}
-.teamc .cmp{max-width:none}
-.teamc .tag{display:block;font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--model)}
-.teamc .cmp th,.teamc .cmp td{padding:11px 12px}
-.cmp small.plain{color:var(--grey);font-weight:500}
-.team.wide .cmp{max-width:none}
+/* ---- team licences of the ARES suite: one table, the kind of licence in rows, the number of licences in columns */
+.team .cmpt{max-width:900px}
+.cmpt th small{display:block;color:#BFEBFB;font-weight:600;letter-spacing:.04em;margin-top:2px}
+.cmpt td:first-child{width:34%;font-weight:700;color:var(--ink)}
+.cmpt td{vertical-align:middle}
+.cmp small.plain{color:var(--grey);font-weight:500;letter-spacing:0;text-transform:none;font-family:inherit;font-size:13px}
+.cmpt tr.fl td{border-top:2px solid var(--ink)}
+.team.wide .cmp{max-width:900px}
 .team>.micro{max-width:900px;margin:14px auto 0}
-@media (max-width:900px){.team2{grid-template-columns:1fr}}
-@media (max-width:420px){.teamc{padding:18px 14px}.teamc .cmp th,.teamc .cmp td{padding:9px 7px;font-size:14px}}
+@media (max-width:560px){.cmpt th,.cmpt td{padding:10px 6px;font-size:13.5px}.cmpt td:first-child{width:36%}.cmpt th{font-size:10.5px}}
