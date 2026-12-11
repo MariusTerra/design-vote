@@ -454,8 +454,9 @@
 
   /* the design switcher for the vote: fifteen directions and the original, over the same pages */
   function switcher() {
-    /* the three looks left after the vote of 2026-12-08; the others still open by a direct link (#design-<key>) */
-    var LIST = [['box', '1', 'Clipping Box'], ['flow', '2', 'Field'], ['view', '3', 'Model Space']];
+    /* Field is the final design (team decision of 2026-12-11), so there is nothing to switch; the other looks still open by a direct link (#design-<key>) */
+    var LIST = [['flow', '1', 'Field']];
+    if (LIST.length < 2) return;
     var bar = doc.createElement('div'), cur = root.getAttribute('data-design') || 'view';
     bar.className = 'dsw';
     bar.setAttribute('role', 'group');
