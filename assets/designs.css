@@ -1192,6 +1192,12 @@
 [data-design="flow"] .hero-home{--rn:url(img/rnf_home.jpg)}
 [data-design="flow"] .post-head{--rn:url(img/rnf_post.jpg);--rn-ov:linear-gradient(90deg,rgba(7,23,38,.82) 0,rgba(7,23,38,.74) 55%,rgba(7,23,38,.3) 100%)}
 [data-design="flow"] header.us.uc-bg{--rn:url(img/rnf_doc.jpg);--rn-ov:linear-gradient(90deg,rgba(7,23,38,.82) 0,rgba(7,23,38,.74) 55%,rgba(7,23,38,.3) 100%)}
+/* one render for every part of the site (body[data-sec], set by the generator; in WordPress: a setting of the page) */
+[data-design="flow"] [data-sec="d2"] .hero,[data-design="flow"] [data-sec="d2"] header.us.uc-bg{--rn:url(img/rnf_d2.jpg)}
+[data-design="flow"] [data-sec="m3d"] .hero,[data-design="flow"] [data-sec="m3d"] header.us.uc-bg{--rn:url(img/rnf_m3d.jpg)}
+[data-design="flow"] [data-sec="view"] .hero,[data-design="flow"] [data-sec="view"] header.us.uc-bg{--rn:url(img/rnf_view.jpg)}
+[data-design="flow"] [data-sec="co"] .hero,[data-design="flow"] [data-sec="co"] header.us.uc-bg{--rn:url(img/rnf_co.jpg)}
+[data-design="flow"] [data-sec="bim"] header.us.uc-bg{--rn:url(img/rnf_page.jpg)}
 [data-design="flow"] .hero::before,[data-design="flow"] .post-head::before,[data-design="flow"] header.us.uc-bg::before{display:block;background:var(--rn-ov),var(--rn) right center/cover no-repeat;-webkit-mask-image:none;mask-image:none}
 /* a head without a picture beside the text: the text stops before the clipping box */
 [data-design="flow"] header.hero>.wrap[style*="max-width:900px"]{max-width:min(900px,60vw)!important}
@@ -1262,3 +1268,36 @@
 .hero.hero-home.hx-vp h1{font-size:clamp(30px,3.2vw,44px)}
 /* five tabs in one row: the last label is the longest, so it gets a wider column; smaller letters keep every label on one line */
 @media (min-width:561px){.hx-vp .vp-tabs{grid-template-columns:repeat(4,1fr) 1.24fr}.hx-vp .vp-tabs button{font-size:10.5px;padding-left:3px;padding-right:3px;letter-spacing:.03em}}
+
+/* ---- trial pages: what you get, three steps and the form in the first screen */
+.thead>.wrap{gap:52px}
+.tsteps{list-style:none;margin:24px 0 22px;padding:0;counter-reset:ts;display:grid;gap:14px;max-width:520px}
+.tsteps li{counter-increment:ts;position:relative;padding:1px 0 0 48px;min-height:34px}
+.tsteps li::before{content:counter(ts);position:absolute;left:0;top:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#071726;font-weight:800;font-size:15px}
+.tsteps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:38px;bottom:-12px;width:2px;background:rgba(255,255,255,.28)}
+.tsteps b{display:block;color:#fff;font-size:17px;line-height:1.3}
+.tsteps span{display:block;color:#D5E6F4;font-size:15px;line-height:1.45;margin-top:2px}
+.hero .tform{background:#fff;border-radius:14px;padding:24px 24px 10px;box-shadow:0 18px 50px rgba(0,0,0,.35);color:#0F1B26;min-width:0}
+.hero .tform h2{font-size:22px;line-height:1.2;margin:0 0 14px;color:#0F1B26}
+.hero .tform .form.card{border:0;box-shadow:none;padding:0;background:transparent;margin:0}
+.hero .tform a:not(.btn){color:#0B5CAD}
+.hero .tform .btn-primary{background:var(--model);color:#fff;width:100%;justify-content:center}
+.hero .tform .btn-primary:hover{background:#0C73BE}
+.tmore{margin:14px 0 0}
+[data-design="flow"] .hero .btn-ghost.svc{border-color:#F28A3C;color:#FFD3A8}
+[data-design="flow"] .hero .btn-ghost.svc:hover{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.card.qa h3,.card.tprod h3{font-size:18px}
+.card.tprod{color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.card.tprod .linkmore{margin-top:6px}
+/* phone and tablet: the form comes right after the lead, the steps follow it */
+@media (max-width:900px){
+  .thead>.wrap{display:flex;flex-direction:column;gap:0;align-items:stretch!important}
+  .thead>.wrap>div:first-child{display:contents}
+  .thead .tform{order:1;margin:6px 0 26px}
+  .thead .tsteps,.thead .checks,.thead .tmore{order:2}
+  .thead .tsteps{margin-top:0}
+}
+
+/* two links in one product card: about the product, and its trial form */
+.card-links{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:auto}
+.card-links .linkmore{margin-top:0}

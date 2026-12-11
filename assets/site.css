@@ -326,7 +326,9 @@ footer img{height:30px}
 .rv-track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 12px;scroll-behavior:smooth}
 .rv-track::-webkit-scrollbar{display:none}
 .rv-card{flex:0 0 calc((100% - 44px)/3);scroll-snap-align:start;display:flex;flex-direction:column}
-.rv-card .quote{display:-webkit-box;-webkit-line-clamp:7;-webkit-box-orient:vertical;overflow:hidden}
+.rv-card .quote{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+/* a long headline of one review must not stretch every card of the row */
+.rv-card .quote-head{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rv-card .quote-by{margin-top:auto;padding-top:14px}
 .rv-card .linkmore{font-size:14px;margin-top:8px}
 .rv-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px;flex-wrap:wrap}
