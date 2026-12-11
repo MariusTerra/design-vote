@@ -386,6 +386,9 @@ body .aiband .notify .micro{flex-basis:100%;margin:0;color:#B4C4D4;font-size:13p
 .rule3 b{font-size:16.5px;color:var(--ink)}
 .rule3 span{color:var(--grey);font-size:15px}
 .teamlink{margin:20px 0 0;font-size:15.5px}
+img.zoomable{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(8,16,26,.93);display:flex;align-items:center;justify-content:center;padding:3vh 3vw;cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
 /* ---------- what a licence is; the price in proportion ---------- */
 .buyfacts{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:22px;text-align:left}
 .buyfacts div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}

@@ -14,3 +14,23 @@ document.addEventListener('click', function (e) {
     if (hidden.length <= 9) m.style.display = 'none';
   }
 });
+
+/* screenshots open large: the pictures are the proof, so a visitor must be able to read them */
+(function () {
+  var skip = '.nav,.foot,.home-logos,.rv-logos,.rv-logo,.vp,.hx:not(.hx-vp),[data-modes],.about-badge,.person,a,button,.lightbox';
+  function big(img) { return img && img.naturalWidth >= 700 && !img.closest(skip); }
+  function mark() { document.querySelectorAll('main img, section img, header img').forEach(function (i) { if (i.complete ? big(i) : false) i.classList.add('zoomable'); else if (!i.complete) i.addEventListener('load', function () { if (big(i)) i.classList.add('zoomable'); }); }); }
+  if (document.readyState !== 'loading') mark(); else document.addEventListener('DOMContentLoaded', mark);
+  function close() { var l = document.querySelector('.lightbox'); if (l) l.remove(); }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.lightbox')) { close(); return; }
+    var img = e.target.closest('img');
+    if (!big(img)) return;
+    var sibs = img.parentElement.querySelectorAll(':scope > img'), top = img, best = -1;      /* a card with several frames: the one on show */
+    sibs.forEach(function (x) { var o = parseFloat(getComputedStyle(x).opacity); if (o > best) { best = o; top = x; } });
+    var l = document.createElement('div'); l.className = 'lightbox'; l.setAttribute('role', 'dialog'); l.setAttribute('aria-label', 'Picture, click to close');
+    var c = document.createElement('img'); c.src = top.currentSrc || top.src; c.alt = top.alt || '';
+    l.appendChild(c); document.body.appendChild(l);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+})();
