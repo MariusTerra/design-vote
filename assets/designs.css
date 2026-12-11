@@ -1183,7 +1183,7 @@
    The other looks keep their rules above and open by a direct link only.
    ===================================================================== */
 
-/* ---------- 4. FIELD, the final design (chosen by the team on 2026-12-11). The UNDET renders, toned navy, behind every page head and band ---------- */
+/* ---------- 4. FIELD, the final design (chosen by the team on 2026-12-11). The UNDET renders, toned navy, behind every page head ---------- */
 [data-design="flow"] .hero,[data-design="flow"] .post-head{background:#071726}
 [data-design="flow"] header.us.uc-bg{background:#071726!important}
 /* The pictures are the UNDET renders toned to this navy (_gen/make_field_renders.py): the left part of each is the plain head colour, the clipping box with the point cloud sits at the right. */
@@ -1200,9 +1200,7 @@
   [data-design="flow"] header.hero>.wrap[style*="max-width:900px"]{max-width:900px!important}
 }
 [data-design="flow"] .bg-ink,[data-design="flow"] .cta{background:#071726}
-[data-design="flow"] .bg-ink::before{display:block;background:linear-gradient(90deg,rgba(7,23,38,.9),rgba(7,23,38,.8)),url(img/rnf_band.jpg) right center/cover no-repeat;-webkit-mask-image:none;mask-image:none}
-[data-design="flow"] .cta::before{display:block;background:linear-gradient(90deg,rgba(7,23,38,.9) 0,rgba(7,23,38,.84) 58%,rgba(7,23,38,.38) 100%),url(img/rnf_cta.jpg) right center/cover no-repeat;-webkit-mask-image:none;mask-image:none}
-@media (max-width:1100px){[data-design="flow"] .cta::before{background-image:linear-gradient(rgba(7,23,38,.88),rgba(7,23,38,.8)),url(img/rnf_cta.jpg)}}
+/* dark bands and the closing band stay plain: the renders are a background for page heads only (his remark of 2026-12-11) */
 [data-design="flow"] .cta{overflow:hidden}
 [data-design="flow"] .ticker{background:#0A2238}
 [data-design="flow"] .hero .vp{background:#071726}
@@ -1264,14 +1262,3 @@
 .hero.hero-home.hx-vp h1{font-size:clamp(30px,3.2vw,44px)}
 /* five tabs in one row: the last label is the longest, so it gets a wider column; smaller letters keep every label on one line */
 @media (min-width:561px){.hx-vp .vp-tabs{grid-template-columns:repeat(4,1fr) 1.24fr}.hx-vp .vp-tabs button{font-size:10.5px;padding-left:3px;padding-right:3px;letter-spacing:.03em}}
-
-/* ---------- home: the UNDET renders in their own colours, the clipping box at four scales (all looks; hidden in Original) ---------- */
-.rscale{--hf:var(--ink);--hs:var(--grey);--hl:var(--line);--hb:#fff;--hp:#fff}
-.rscale .wrap{align-items:center}
-.rscale .sc-cap{min-height:4.6em;margin:16px 0 14px;font-size:16.5px;line-height:1.5}
-.rscale .sc-steps{max-width:470px}
-.rscale .sc-steps button{font-size:14px;padding:12px 4px}
-.rscale .rs-pic{position:relative;aspect-ratio:3/2;overflow:hidden;border-radius:var(--radius);border:1px solid var(--line);background:#EDF0F2;min-width:0}
-.rscale .rs-pic img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity .7s ease}
-.rscale .rs-pic img.is-on{opacity:1}
-@media (prefers-reduced-motion:reduce){.rscale .rs-pic img{transition:none}}
