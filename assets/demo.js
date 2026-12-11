@@ -24,6 +24,13 @@ document.addEventListener('click', function (e) {
   function close() { var l = document.querySelector('.lightbox'); if (l) l.remove(); }
   document.addEventListener('click', function (e) {
     if (e.target.closest('.lightbox')) { close(); return; }
+    var v = e.target.closest('[data-yt]');          /* a video of UNDET's YouTube channel: nothing is loaded from YouTube before this click */
+    if (v) {
+      e.preventDefault();
+      var b = document.createElement('div'); b.className = 'lightbox'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-label', 'Video, click outside to close');
+      b.innerHTML = '<div class="lb-video"><iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(v.getAttribute('data-yt')) + '?autoplay=1&rel=0" title="Undet video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+      document.body.appendChild(b); return;
+    }
     var img = e.target.closest('img');
     if (!big(img)) return;
     var sibs = img.parentElement.querySelectorAll(':scope > img'), top = img, best = -1;      /* a card with several frames: the one on show */

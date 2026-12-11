@@ -387,6 +387,32 @@ body .aiband .notify .micro{flex-basis:100%;margin:0;color:#B4C4D4;font-size:13p
 .rule3 span{color:var(--grey);font-size:15px}
 .teamlink{margin:20px 0 0;font-size:15.5px}
 img.zoomable{cursor:zoom-in}
+.lb-video{width:min(1100px,94vw);aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.lb-video iframe{width:100%;height:100%;border:0;display:block}
+/* ---------- videos of the tools, customer stories, pictures of the makers ---------- */
+.fvid{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-weight:700;font-size:14.5px;color:#0A64A6;text-decoration:none}
+.fvid::before{content:"";width:22px;height:22px;border-radius:50%;background:#0A64A6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M9 7l6 4-6 4z' fill='%23fff'/%3E%3C/svg%3E") center/22px no-repeat;flex:none}
+.fvid:hover{text-decoration:underline}
+.hero-img.hasvid{position:relative}
+[data-design] .hero .hero-img a.playbtn:not(.btn),.hero-img .playbtn{position:absolute;left:14px;bottom:14px;z-index:4;display:inline-flex;align-items:center;gap:9px;padding:9px 16px 9px 10px;border-radius:999px;background:rgba(11,27,43,.88);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.hero-img .playbtn::before{content:"";width:26px;height:26px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M10.5 8l8 5-8 5z' fill='%230A64A6'/%3E%3C/svg%3E") center/26px no-repeat;flex:none}
+.hero-img .playbtn:hover{background:#0A64A6}
+.stories{display:grid;gap:18px;text-align:left;margin:28px 0 30px}
+.stories.n2{grid-template-columns:1fr 1fr}
+.stories.n3{grid-template-columns:repeat(3,1fr)}
+.stories.n1{max-width:760px;margin-left:auto;margin-right:auto}
+.story{display:flex;flex-direction:column}
+.story blockquote{margin:10px 0 16px;font-size:18px;line-height:1.5;color:var(--ink);font-weight:500}
+.story .story-by{margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.story .story-by b{display:block;margin-top:10px;color:var(--ink)}
+.story .story-by span{display:block;font-size:13.5px;color:var(--grey);line-height:1.45}
+.story .linkmore{margin-top:12px}
+@media(max-width:900px){.stories.n2,.stories.n3{grid-template-columns:1fr}}
+.makers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0 4px}
+.makers figure{margin:0}
+.makers img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;border:1px solid rgba(255,255,255,.18)}
+.makers figcaption{margin-top:8px;font-size:13.5px;color:#C9D6E2;text-align:left}
+@media(max-width:700px){.makers{grid-template-columns:1fr}}
 .lightbox{position:fixed;inset:0;z-index:9999;background:rgba(8,16,26,.93);display:flex;align-items:center;justify-content:center;padding:3vh 3vw;cursor:zoom-out}
 .lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.5);background:#fff}
 /* ---------- what a licence is; the price in proportion ---------- */
