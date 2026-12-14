@@ -256,6 +256,18 @@ footer img{height:30px}
   .foot .foot-grid{grid-template-columns:1fr}
   .foot-legal a{margin:0 14px 0 0}
 }
+/* ---------- final check of 2026-12-14 ---------- */
+/* long lines, code blocks and wide tables of old pages stay inside a phone screen */
+.ut,.post-body{overflow-wrap:break-word}
+.ut pre,.post-body pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+@media (max-width:700px){.ut table,.post-body table{display:block;max-width:100%;overflow-x:auto}}
+/* a link inside a white form card stays blue, also when the card stands in a dark or an orange band */
+.form.card a:not(.btn),html .hero .form.card a:not(.btn),html .bg-ink .form.card a:not(.btn),html .post-head .form.card a:not(.btn){color:#0A64A6}
+/* what a form answers in the demo: red for a field that is missing, a calm note when all is filled in */
+.form .is-bad,.notify input.is-bad{border-color:#B42318;outline:2px solid #B42318;outline-offset:1px}
+.form-msg{margin:4px 0 0;padding:10px 12px;border-radius:6px;font-size:14px;font-weight:600;line-height:1.45}
+.form-msg.bad{background:#FDECEA;color:#8A1C12}
+.form-msg.ok{background:#EDF3F8;color:#0B1F33}
 
 [hidden]{display:none!important}
 :root{color-scheme:light}

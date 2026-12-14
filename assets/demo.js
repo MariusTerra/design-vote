@@ -45,3 +45,43 @@ document.addEventListener('click', function (e) {
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
+
+/* forms. On the real site they are Contact Form 7 forms and send the request to Undet. The demo sends nothing:
+   it gives every field a name for screen readers, checks what is filled in and says so. */
+(function () {
+  function first(f) { return f.tagName === 'SELECT' ? (f.options[0] ? f.options[0].textContent : '') : (f.getAttribute('placeholder') || ''); }
+  function clean(t) { return t.replace(/\*\s*$/, '').replace(/\s+/g, ' ').trim(); }
+  function fields(form) { return [].slice.call(form.querySelectorAll('input, select, textarea')).filter(function (f) { return f.type !== 'hidden' && f.type !== 'checkbox' && f.type !== 'radio' && f.type !== 'file'; }); }
+  function name() {
+    document.querySelectorAll('form').forEach(function (form) {
+      fields(form).forEach(function (f) {
+        if (/\*\s*$/.test(first(f))) f.setAttribute('aria-required', 'true');
+        if (f.getAttribute('aria-label') || f.closest('label') || (f.id && document.querySelector('label[for="' + f.id + '"]'))) return;
+        var t = clean(first(f)); if (t) f.setAttribute('aria-label', t);
+      });
+    });
+  }
+  if (document.readyState !== 'loading') name(); else document.addEventListener('DOMContentLoaded', name);
+  function say(form, cls, text) {
+    var m = form.querySelector('.form-msg');
+    if (!m) { m = document.createElement('p'); m.className = 'form-msg'; form.appendChild(m); }
+    m.className = 'form-msg ' + cls; m.setAttribute('role', cls === 'bad' ? 'alert' : 'status'); m.textContent = text;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('form.form[onsubmit] button'); if (!b) return;
+    var form = b.closest('form'), bad = [], names = [];
+    fields(form).forEach(function (f) {
+      var need = f.getAttribute('aria-required') === 'true', v = (f.value || '').trim(), ok = true;
+      if (f.tagName === 'SELECT') ok = !need || f.selectedIndex > 0;
+      else if (need && !v) ok = false;
+      else if (f.type === 'email' && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) ok = false;
+      f.classList.toggle('is-bad', !ok);
+      if (!ok) { bad.push(f); names.push(clean(first(f)) || 'this field'); }
+    });
+    var agree = [].slice.call(form.querySelectorAll('input[type=checkbox]')).filter(function (c) { return /privacy policy/i.test((c.closest('label') || form).textContent); })[0];
+    if (agree && !agree.checked) { bad.push(agree); names.push('agree to the Privacy Policy'); }
+    if (bad.length) { say(form, 'bad', 'Please check: ' + names.join(', ') + '.'); bad[0].focus(); return; }
+    say(form, 'ok', 'Thank you. This is a demo, so nothing was sent. On the real site this form sends your request to the Undet team.');
+    b.disabled = true;
+  });
+})();

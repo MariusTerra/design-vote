@@ -56,7 +56,11 @@
   /* the "tell me" button of a version that is not out yet: the demo sends nothing */
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.notify button');
-    if (b) { b.textContent = 'Demo: nothing is sent'; b.disabled = true; }
+    if (!b) return;
+    var i = b.closest('form').querySelector('input[type=email]');
+    if (i && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((i.value || '').trim())) { i.classList.add('is-bad'); i.focus(); return; }
+    if (i) i.classList.remove('is-bad');
+    b.textContent = 'Demo: nothing is sent'; b.disabled = true;
   });
 
   /* ---------- 2. reviews ---------- */

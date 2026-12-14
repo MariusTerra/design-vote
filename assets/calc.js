@@ -137,9 +137,12 @@
       var cur = n * (a + p), nw = m * price + (n - m) * (a + p), save = cur - nw, pct = cur ? Math.round(100 * save / cur) : 0;
       var boost = 0;
       if (bI.checked) { var b = +q('[data-seg=boost]').dataset.value / 100; boost = m * +q('#' + u + 'h').value * WEEKS * +q('#' + u + 'r').value * b / (1 + b); }
-      o('save').innerHTML = eur(save) + '<small>lower licence cost per year · −' + pct + '%</small>';
-      o('cur').textContent = eur(cur); o('new').textContent = eur(nw); o('s3').textContent = eur(save * 3);
-      o('tot').textContent = eur(save + boost); o('totl').textContent = bI.checked ? 'saving + ' + eur(boost) + ' of freed time per year' : 'total benefit per year (add the boost)';
+      /* honest when the move does not pay back: a higher cost is shown as a higher cost, never as a negative saving */
+      var sg = function (v) { return (v < 0 ? '−' : '') + eur(Math.abs(v)); };
+      o('save').innerHTML = save >= 0 ? eur(save) + '<small>lower licence cost per year · −' + pct + '%</small>'
+        : eur(-save) + '<small>higher licence cost per year with these prices · +' + (-pct) + '%</small>';
+      o('cur').textContent = eur(cur); o('new').textContent = eur(nw); o('s3').textContent = sg(save * 3);
+      o('tot').textContent = sg(save + boost); o('totl').textContent = bI.checked ? 'saving + ' + eur(boost) + ' of freed time per year' : 'total benefit per year (add the boost)';
       var rows = [['Today', cur, eur(cur)], ['ARES + Undet', nw, eur(nw), 'c']];
       if (bI.checked) rows.push(['Time freed', boost, eur(boost), 'o']);
       o('bars').innerHTML = bars(rows, Math.max(cur, 1));
@@ -147,7 +150,7 @@
         'Moving from AutoCAD to ARES Commander + Undet', '',
         n + ' seats today: ' + eur(a) + ' AutoCAD + ' + eur(p) + ' point cloud plug-in per seat per year = ' + eur(cur) + ' per year',
         m + ' seats moved to ARES Commander + Undet at ' + eur(price) + ' per seat per year',
-        'New cost per year: ' + eur(nw), 'Licence saving per year: ' + eur(save) + ' (−' + pct + '%)', 'Over 3 years: ' + eur(save * 3)]
+        'New cost per year: ' + eur(nw), (save >= 0 ? 'Licence saving per year: ' + eur(save) + ' (−' + pct + '%)' : 'Higher licence cost per year: ' + eur(-save) + ' (+' + (-pct) + '%)'), 'Over 3 years: ' + sg(save * 3)]
         .concat(bI.checked ? ['Value of freed time per year: ' + eur(boost)] : []);
     }
     wire(root, update); update(); copier(root, function () { return summary; });
