@@ -17,10 +17,14 @@ document.addEventListener('click', function (e) {
 
 /* screenshots open large: the pictures are the proof, so a visitor must be able to read them */
 (function () {
-  var skip = '.nav,.foot,.home-logos,.rv-logos,.rv-logo,.vp,.hx:not(.hx-vp),[data-modes],.flive,.step-pics,.step-thumbs,.about-badge,.person,a,button,.lightbox';
-  function big(img) { return img && img.naturalWidth >= 700 && !img.closest(skip); }
-  function mark() { document.querySelectorAll('main img, section img, header img').forEach(function (i) { if (i.complete ? big(i) : false) i.classList.add('zoomable'); else if (!i.complete) i.addEventListener('load', function () { if (big(i)) i.classList.add('zoomable'); }); }); }
-  if (document.readyState !== 'loading') mark(); else document.addEventListener('DOMContentLoaded', mark);
+  /* his instruction of 2026-12-14: a picture that is shown small never opens large, on any page.
+     Small = a picture in a card, or one shown narrower than 420 px (a full-width picture on a phone is not small). */
+  var skip = '.nav,.foot,.home-logos,.rv-logos,.rv-logo,.vp,.hx:not(.hx-vp),[data-modes],.flive,.step-pics,.step-thumbs,.about-badge,.person,.card,a,button,.lightbox';
+  var SMALL = 420;
+  function shown(img) { var w = img.getBoundingClientRect().width; return w >= SMALL || w >= 0.8 * document.documentElement.clientWidth; }
+  function big(img) { return img && img.naturalWidth >= 700 && !img.closest(skip) && shown(img); }
+  /* the zoom cursor is set when the pointer comes over a picture, so it is right after a resize and in tabs that were hidden at load */
+  document.addEventListener('mouseover', function (e) { var i = e.target; if (i && i.tagName === 'IMG' && !i.closest('.lightbox')) i.classList.toggle('zoomable', !!big(i)); });
   function close() { var l = document.querySelector('.lightbox'); if (l) l.remove(); }
   document.addEventListener('click', function (e) {
     if (e.target.closest('.lightbox')) { close(); return; }
