@@ -17,7 +17,7 @@ document.addEventListener('click', function (e) {
 
 /* screenshots open large: the pictures are the proof, so a visitor must be able to read them */
 (function () {
-  var skip = '.nav,.foot,.home-logos,.rv-logos,.rv-logo,.vp,.hx:not(.hx-vp),[data-modes],.about-badge,.person,a,button,.lightbox';
+  var skip = '.nav,.foot,.home-logos,.rv-logos,.rv-logo,.vp,.hx:not(.hx-vp),[data-modes],.flive,.step-pics,.step-thumbs,.about-badge,.person,a,button,.lightbox';
   function big(img) { return img && img.naturalWidth >= 700 && !img.closest(skip); }
   function mark() { document.querySelectorAll('main img, section img, header img').forEach(function (i) { if (i.complete ? big(i) : false) i.classList.add('zoomable'); else if (!i.complete) i.addEventListener('load', function () { if (big(i)) i.classList.add('zoomable'); }); }); }
   if (document.readyState !== 'loading') mark(); else document.addEventListener('DOMContentLoaded', mark);
