@@ -386,6 +386,10 @@ body .aiband .notify .micro{flex-basis:100%;margin:0;color:#B4C4D4;font-size:13p
 .rule3 b{font-size:16.5px;color:var(--ink)}
 .rule3 span{color:var(--grey);font-size:15px}
 .teamlink{margin:20px 0 0;font-size:15.5px}
+details.bank{margin-top:16px;border:0;padding:0}
+details.bank>summary{display:inline-flex;font-size:14.5px;font-weight:700;color:#0A64A6}
+details.bank>summary::after{margin-left:8px;font-size:18px}
+details.bank .kv{margin-top:12px}
 img.zoomable{cursor:zoom-in}
 .lb-video{width:min(1100px,94vw);aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .lb-video iframe{width:100%;height:100%;border:0;display:block}
