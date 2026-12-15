@@ -404,4 +404,82 @@
       fill(null); draw();
     }
   }
+
+  /* ---------- 4. Undet AI services: one list with the mark "Coming soon" ---------- */
+  var AI = D.ai, AK = 'undet-demo-ai';
+  if (AI && $('[data-ai-list]')) {
+    var aiCopy = function () { return AI.map(function (s) { return Object.assign({}, s); }); };
+    var aiRead = function () {          /* what was changed in this browser, put over the list of the site: a new or removed service never breaks the page */
+      var kept = load(AK), base = aiCopy();
+      if (!Array.isArray(kept)) return base;
+      var out = [];
+      kept.forEach(function (k) {
+        var s = base.filter(function (x) { return k && x.key === k.key; })[0];
+        if (!s || out.indexOf(s) >= 0) return;
+        ['group', 'name', 'text'].forEach(function (f) { if (typeof k[f] === 'string') s[f] = k[f]; });
+        if (typeof k.soon === 'boolean') s.soon = k.soon;
+        out.push(s);
+      });
+      return out.concat(base.filter(function (x) { return out.indexOf(x) < 0; }));
+    };
+    var ai = aiRead();
+    var aiShow = function () {
+      $$('[data-ai-list]').forEach(function (box) {
+        ai.forEach(function (s) {
+          var el = $('[data-ai="' + s.key + '"]', box);
+          if (!el) return;
+          var meta = $('.aimeta', el), pill = $('.aisoon', el), name = $('h3', el) || $('b', el), text = $('p', el), tag = $('.tag', el);
+          name.textContent = s.name;
+          if (text) text.textContent = s.text;
+          if (tag) tag.textContent = s.group;
+          if (s.soon && !pill) { pill = document.createElement('span'); pill.className = 'aisoon'; pill.textContent = 'Coming soon'; (meta || el).appendChild(pill); }
+          if (!s.soon && pill) pill.remove();
+          box.appendChild(el);
+        });
+      });
+      $$('[data-ai-note]').forEach(function (n) { n.hidden = !ai.some(function (s) { return s.soon; }); });
+    };
+    if (load(AK)) aiShow();
+
+    /* the editor view */
+    var at = $('[data-ai-table]');
+    if (at) {
+      var af = $('[data-ai-form]'), am = $('[data-ai-msg]'), aEd = null;
+      var aiDraw = function () {
+        at.innerHTML = '<table><thead><tr><th>Picture</th><th>Service</th><th>State on the site</th><th>Order</th><th></th></tr></thead><tbody>' + ai.map(function (s, i) {
+          var n = esc(s.name);
+          return '<tr data-k="' + esc(s.key) + '"' + (aEd === s.key ? ' class="is-edit"' : '') + '><td><img src="' + esc(s.img) + '" alt=""></td><td><b>' + n + '</b><small>' + esc(s.group) + '</small></td>' +
+            '<td><span class="aisw" role="group" aria-label="State of ' + n + '"><button type="button" data-soon="0" aria-pressed="' + !s.soon + '">Open</button><button type="button" data-soon="1" aria-pressed="' + s.soon + '">Coming soon</button></span></td>' +
+            '<td class="ord"><button type="button" data-mv="-1" aria-label="Move ' + n + ' up"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-mv="1" aria-label="Move ' + n + ' down"' + (i < ai.length - 1 ? '' : ' disabled') + '>↓</button></td>' +
+            '<td class="act"><button type="button" data-ai-ed>Edit text</button></td></tr>';
+        }).join('') + '</tbody></table>';
+      };
+      var aiSave = function (msg) { save(AK, ai.map(function (s) { return { key: s.key, group: s.group, name: s.name, text: s.text, soon: s.soon }; })); aiDraw(); aiShow(); am.textContent = msg; };
+      var aiClose = function () { aEd = null; af.hidden = true; };
+      at.addEventListener('click', function (e) {
+        var b = e.target.closest('button'), row = e.target.closest('tr[data-k]');
+        if (!b || !row) return;
+        var s = ai.filter(function (x) { return x.key === row.dataset.k; })[0], i = ai.indexOf(s), again;
+        if (b.dataset.soon) { s.soon = b.dataset.soon === '1'; aiSave(s.name + (s.soon ? ': marked “Coming soon”.' : ': open. The mark is gone.')); again = '[data-soon="' + b.dataset.soon + '"]'; }
+        else if (b.dataset.mv) { ai.splice(i, 1); ai.splice(i + (+b.dataset.mv), 0, s); aiSave(s.name + ': moved.'); again = '[data-mv="' + b.dataset.mv + '"]:not(:disabled),[data-mv]:not(:disabled)'; }
+        else {
+          aEd = s.key; aiDraw(); af.hidden = false; af.elements.group.value = s.group; af.elements.name.value = s.name; af.elements.text.value = s.text;
+          $('.form-err', af).hidden = true; af.scrollIntoView({ block: 'nearest' }); af.elements.name.focus(); return;
+        }
+        var f = $('tr[data-k="' + s.key + '"] ' + again.split(',')[0], at) || $('tr[data-k="' + s.key + '"] ' + again.split(',').pop(), at);
+        if (f) f.focus();
+      });
+      af.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var v = {}, s = ai.filter(function (x) { return x.key === aEd; })[0];
+        ['group', 'name', 'text'].forEach(function (k) { v[k] = af.elements[k].value.replace(/\s+/g, ' ').trim(); });
+        ['name', 'text'].forEach(function (k) { af.elements[k].classList.toggle('is-bad', !v[k]); });
+        if (!v.name || !v.text) { $('.form-err', af).hidden = false; af.elements[v.name ? 'text' : 'name'].focus(); return; }
+        Object.assign(s, v); aiClose(); aiSave(s.name + ': saved.');
+      });
+      $('[data-ai-cancel]').addEventListener('click', function () { aiClose(); aiDraw(); });
+      $('[data-ai-reset]').addEventListener('click', function () { save(AK, null); ai = aiCopy(); aiClose(); aiDraw(); aiShow(); am.textContent = 'The list is as it was at the start.'; });
+      aiDraw();
+    }
+  }
 })();
