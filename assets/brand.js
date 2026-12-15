@@ -433,7 +433,8 @@
   });
 
   /* the trial stays one click away: a small offer appears after the first screen */
-  if (!/register-for-undet-free-trial/.test(location.pathname) && $('.nav')) {
+  /* not on the page of Undet AI: that service has no trial, so the offer would promise something else there */
+  if (!/register-for-undet-free-trial|undet-ai/.test(location.pathname) && $('.nav')) {
     var dock = doc.createElement('div'), shut = false;
     dock.className = 'dock';
     dock.setAttribute('role', 'complementary');

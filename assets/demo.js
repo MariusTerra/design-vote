@@ -19,7 +19,7 @@ document.addEventListener('click', function (e) {
 (function () {
   /* his instruction of 2026-12-14: a picture that is shown small never opens large, on any page.
      Small = a picture in a card, or one shown narrower than 420 px (a full-width picture on a phone is not small). */
-  var skip = '.nav,.foot,.home-logos,.rv-logos,.rv-logo,.vp,.hx:not(.hx-vp),[data-modes],.flive,.step-pics,.step-thumbs,.about-badge,.person,.card,a,button,.lightbox';
+  var skip = '.nav,.foot,.home-logos,.rv-logos,.rv-logo,.vp,.hx:not(.hx-vp),[data-modes],.flive,.step-pics,.step-thumbs,.about-badge,.person,.card,.noz,a,button,.lightbox';
   var SMALL = 420;
   function shown(img) { var w = img.getBoundingClientRect().width; return w >= SMALL || w >= 0.8 * document.documentElement.clientWidth; }
   function big(img) { return img && img.naturalWidth >= 700 && !img.closest(skip) && shown(img); }

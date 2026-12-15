@@ -348,6 +348,7 @@
 /* one render for every part of the site (body[data-sec], set by the generator; in WordPress: a setting of the page) */
 [data-design="flow"] [data-sec="d2"] .hero,[data-design="flow"] [data-sec="d2"] header.us.uc-bg{--rn:url(img/rnf_d2.jpg)}
 [data-design="flow"] [data-sec="m3d"] .hero,[data-design="flow"] [data-sec="m3d"] header.us.uc-bg{--rn:url(img/rnf_m3d.jpg)}
+[data-design="flow"] [data-sec="ai"] .hero{--rn:url(img/rnf_home.jpg)}
 [data-design="flow"] [data-sec="view"] .hero,[data-design="flow"] [data-sec="view"] header.us.uc-bg{--rn:url(img/rnf_view.jpg)}
 [data-design="flow"] [data-sec="co"] .hero,[data-design="flow"] [data-sec="co"] header.us.uc-bg{--rn:url(img/rnf_co.jpg)}
 [data-design="flow"] [data-sec="bim"] header.us.uc-bg{--rn:url(img/rnf_page.jpg)}
